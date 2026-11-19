@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>AppSec on z3ro :: CTF &amp; Security Research</title>
+    <link>https://frankie7techy.github.io/public/tags/appsec/</link>
+    <description>Recent content in AppSec on z3ro :: CTF &amp; Security Research</description>
+    <generator>Hugo -- 0.167.0</generator>
+    <language>en</language>
+    <lastBuildDate>Thu, 19 Nov 2026 12:00:00 +0000</lastBuildDate>
+    <atom:link href="https://frankie7techy.github.io/public/tags/appsec/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Dojo 56: The Email That Pulled Its Own Strings</title>
+      <link>https://frankie7techy.github.io/public/posts/dojo-56-the-email-that-pulled-its-own-strings/</link>
+      <pubDate>Thu, 19 Nov 2026 12:00:00 +0000</pubDate>
+      <guid>https://frankie7techy.github.io/public/posts/dojo-56-the-email-that-pulled-its-own-strings/</guid>
+      <description>One unanchored regex, a filter that forgot the dollar sign, and JavaScript&amp;#39;s replace() doing exactly what the documentation says. An email address becomes a git hook, and the hook prints the flag.</description>
+    </item>
+  </channel>
+</rss>

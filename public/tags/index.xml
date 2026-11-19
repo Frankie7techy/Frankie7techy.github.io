@@ -6,8 +6,36 @@
     <description>Recent content in Tags on z3ro :: CTF &amp; Security Research</description>
     <generator>Hugo -- 0.167.0</generator>
     <language>en</language>
-    <lastBuildDate>Mon, 26 Oct 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 19 Nov 2026 12:00:00 +0000</lastBuildDate>
     <atom:link href="https://frankie7techy.github.io/public/tags/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>AppSec</title>
+      <link>https://frankie7techy.github.io/public/tags/appsec/</link>
+      <pubDate>Thu, 19 Nov 2026 12:00:00 +0000</pubDate>
+      <guid>https://frankie7techy.github.io/public/tags/appsec/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>CTF</title>
+      <link>https://frankie7techy.github.io/public/tags/ctf/</link>
+      <pubDate>Thu, 19 Nov 2026 12:00:00 +0000</pubDate>
+      <guid>https://frankie7techy.github.io/public/tags/ctf/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>JavaScript</title>
+      <link>https://frankie7techy.github.io/public/tags/javascript/</link>
+      <pubDate>Thu, 19 Nov 2026 12:00:00 +0000</pubDate>
+      <guid>https://frankie7techy.github.io/public/tags/javascript/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Web</title>
+      <link>https://frankie7techy.github.io/public/tags/web/</link>
+      <pubDate>Thu, 19 Nov 2026 12:00:00 +0000</pubDate>
+      <guid>https://frankie7techy.github.io/public/tags/web/</guid>
+      <description></description>
+    </item>
     <item>
       <title>CVE</title>
       <link>https://frankie7techy.github.io/public/tags/cve/</link>
@@ -72,13 +100,6 @@
       <description></description>
     </item>
     <item>
-      <title>CTF</title>
-      <link>https://frankie7techy.github.io/public/tags/ctf/</link>
-      <pubDate>Sun, 18 Oct 2026 00:00:00 +0000</pubDate>
-      <guid>https://frankie7techy.github.io/public/tags/ctf/</guid>
-      <description></description>
-    </item>
-    <item>
       <title>DNS</title>
       <link>https://frankie7techy.github.io/public/tags/dns/</link>
       <pubDate>Sun, 18 Oct 2026 00:00:00 +0000</pubDate>
@@ -97,13 +118,6 @@
       <link>https://frankie7techy.github.io/public/tags/http/</link>
       <pubDate>Sun, 18 Oct 2026 00:00:00 +0000</pubDate>
       <guid>https://frankie7techy.github.io/public/tags/http/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>JavaScript</title>
-      <link>https://frankie7techy.github.io/public/tags/javascript/</link>
-      <pubDate>Sun, 18 Oct 2026 00:00:00 +0000</pubDate>
-      <guid>https://frankie7techy.github.io/public/tags/javascript/</guid>
       <description></description>
     </item>
     <item>

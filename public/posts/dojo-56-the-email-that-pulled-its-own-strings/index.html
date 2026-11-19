@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="dark">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>Dojo 56: The Email That Pulled Its Own Strings | z3ro :: CTF &amp; Security Research</title>
+<meta name="keywords" content="CTF, Web, JavaScript, AppSec">
+<meta name="description" content="One unanchored regex, a filter that forgot the dollar sign, and JavaScript&#39;s replace() doing exactly what the documentation says. An email address becomes a git hook, and the hook prints the flag.">
+<meta name="author" content="z3ro">
+<link rel="canonical" href="https://frankie7techy.github.io/public/posts/dojo-56-the-email-that-pulled-its-own-strings/">
+<link crossorigin="anonymous" href="/public/assets/css/stylesheet.ef6dbc10051f8ac8bcc2e04820f85b27b0930c4f6361fdf40d477838f2f80aba.css" integrity="sha256-7228EAUfisi8wuBIIPhbJ7CTDE9jYf30DUd4OPL4Cro=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://frankie7techy.github.io/public/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://frankie7techy.github.io/public/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://frankie7techy.github.io/public/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://frankie7techy.github.io/public/apple-touch-icon.png">
+<link rel="mask-icon" href="https://frankie7techy.github.io/public/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="https://frankie7techy.github.io/public/posts/dojo-56-the-email-that-pulled-its-own-strings/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "light") {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><meta property="og:url" content="https://frankie7techy.github.io/public/posts/dojo-56-the-email-that-pulled-its-own-strings/">
+  <meta property="og:site_name" content="z3ro :: CTF & Security Research">
+  <meta property="og:title" content="Dojo 56: The Email That Pulled Its Own Strings">
+  <meta property="og:description" content="One unanchored regex, a filter that forgot the dollar sign, and JavaScript&#39;s replace() doing exactly what the documentation says. An email address becomes a git hook, and the hook prints the flag.">
+  <meta property="og:locale" content="en">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="posts">
+    <meta property="article:published_time" content="2026-11-19T12:00:00+00:00">
+    <meta property="article:modified_time" content="2026-11-19T12:00:00+00:00">
+    <meta property="article:tag" content="CTF">
+    <meta property="article:tag" content="Web">
+    <meta property="article:tag" content="JavaScript">
+    <meta property="article:tag" content="AppSec">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Dojo 56: The Email That Pulled Its Own Strings">
+<meta name="twitter:description" content="One unanchored regex, a filter that forgot the dollar sign, and JavaScript&#39;s replace() doing exactly what the documentation says. An email address becomes a git hook, and the hook prints the flag.">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Posts",
+      "item": "https://frankie7techy.github.io/public/posts/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "Dojo 56: The Email That Pulled Its Own Strings",
+      "item": "https://frankie7techy.github.io/public/posts/dojo-56-the-email-that-pulled-its-own-strings/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Dojo 56: The Email That Pulled Its Own Strings",
+  "name": "Dojo 56: The Email That Pulled Its Own Strings",
+  "description": "One unanchored regex, a filter that forgot the dollar sign, and JavaScript's replace() doing exactly what the documentation says. An email address becomes a git hook, and the hook prints the flag.",
+  "keywords": [
+    "CTF", "Web", "JavaScript", "AppSec"
+  ],
+  "articleBody": "\nChallenge Overview Field Value Platform YesWeHack Dojo Challenge 56 Category Web Theme A git profile generator with a very trusting email field Flag FLAG{Cr1tic4l_Think1ng} “Critical Thinking Contributor”\nTL;DR The app takes an email, checks it with a regex, filters a few dangerous characters, and drops the result into a .gitconfig template with String.replace.\nThree small things line up:\nThe email regex is anchored at the start but not at the end, so trailing junk is allowed. The filter removes \", \\n, \\r, and \\, but not $. String.replace treats $' and $` as special replacement patterns. So the email closes its own quote, starts a new [hook.pwn] section, adds a pre-commit command, and restores a clean config tail on the way out. The hook runner then does what hooks do.\nThe Target The app is a tiny profile builder. You give it an email, it gives you a git profile:\n[user] name = \"Critical Thinking Contributor\" email = \"{{email}}\" That is the whole product. There is no database, no session, no admin panel. The interesting part is the template and the two functions wrapped around it.\nThe logic looks roughly like this:\nfunction validEmail(email) { const regex = new RegExp( \"^[a-z0-9.!#$%\u0026'*+/=?^_`{|}~-]+@[a-z0-9.-]+\\\\.[a-z]{2,63}\", \"i\" ); return regex.test(email); } function filteredEmail(email) { return email .replaceAll('\"', \"GOTCHA\") .replaceAll(\"\\n\", \"NADA\") .replaceAll(\"\\r\", \"NAW\") .replaceAll(\"\\\\\", \"NOPE\"); } function makeProfile(email) { return profileTemplate.replace(\"{{email}}\", email); } Read those four functions in order and the bug is almost rude in how ordinary it is.\nThe Validator Only Looks Forward Here is the regex again, with the anchors made obvious:\n^[a-z0-9.!#$%\u0026'*+/=?^_`{|}~-]+@[a-z0-9.-]+\\.[a-z]{2,63} There is a ^. There is no $.\nThat means the string only has to start with something that looks like an email. Everything after the valid prefix is ignored. This passes:\na@b.co$'[hook.pwn]#$'event = pre-commit#$'command = printenv FLAG#$'$`a@b.co The first six characters are a@b.co, which is a perfectly good email. The rest is a payload wearing a fake moustache.\nIf the regex had ended with $, the trailing junk would have been rejected immediately. One missing character, one very different afternoon.\nThe Filter Has a Blind Spot The filter is not lazy. It removes four things:\nCharacter Replacement \" GOTCHA \\n NADA \\r NAW \\ NOPE That is a sensible list if you are thinking about config injection. Quotes break out of values. Newlines break out of lines. Backslashes escape things.\nBut the payload does not need any of those characters. It needs $, ', [, ], and #. The filter leaves all five alone. It is guarding the front door while the payload climbs through the window with a ladder made of JavaScript syntax.\nThe Sink: replace() and the Patterns Nobody Reads About This is the heart of the challenge.\nprofileTemplate.replace(\"{{email}}\", email) When the second argument is a string, JavaScript does not insert it literally. It expands a small set of replacement patterns first:\nPattern Meaning $$ A literal $ $\u0026 The matched substring $` Everything before the match $' Everything after the match $n Capture group n Most people know about $1 and $2. Far fewer remember $` and $', because they look like punctuation accidents. They are not accidents. They are the keys to this challenge.\nThe template is:\n[user] name = \"Critical Thinking Contributor\" email = \"{{email}}\" The match is {{email}}. So:\n$` expands to everything before the match, which ends with email = \". $' expands to everything after the match, which is \" followed by a newline. That is all the payload needs. $' closes the quote and ends the line. $` opens a fresh value on the way back.\nBuilding the Payload, Piece by Piece Here is the email, split into its working parts:\na@b.co $' [hook.pwn]# $' event = pre-commit# $' command = printenv FLAG# $' $` a@b.co And here is what each piece does when replace() expands it:\nPiece Becomes Job a@b.co a@b.co Satisfies the regex $' \" \\n Closes the email quote, ends the line [hook.pwn]# [hook.pwn]# Starts a new section; # comments out the leftover quote $' \" \\n Ends the section header line event = pre-commit# event = pre-commit# Sets the hook event $' \" \\n Ends the event line command = printenv FLAG# command = printenv FLAG# The command that runs $' \" \\n Ends the command line $` [user] ... email = \" Restores a clean config head a@b.co a@b.co Closes the final value The # is doing quiet, important work. Every $' drags a stray \" into the output. In git config syntax, # starts a comment, so the stray quote and space are ignored by the parser. The file stays syntactically valid while containing exactly the sections we want.\nThe Generated Config This is the actual output, straight from the local emulation:\n[user] name = \"Critical Thinking Contributor\" email = \"a@b.co\" [hook.pwn]#\" event = pre-commit#\" command = printenv FLAG#\" [user] name = \"Critical Thinking Contributor\" email = \"a@b.co\" It looks messy to a human. It looks perfectly reasonable to a config parser:\n[user] has a name and an email. [hook.pwn] has an event and a command. The #\" tails are comments. The second [user] section is a harmless duplicate. The app’s hook runner reads [hook.*] sections, matches the event to the current git operation, and runs the command. The operation is a pre-commit check. The command is printenv FLAG.\nThe flag is in the environment. The hook prints it. Game over.\nWhy This Works So Well The bug is not one dramatic mistake. It is three ordinary decisions that are each defensible on their own:\nThe regex is anchored at the start, which feels strict. The filter blocks the characters people usually use for injection. replace() is used with a string, which is the most common way to write it. The failure is in the composition. The validator allows trailing data. The filter does not know what the sink considers special. The sink has a mini-language of its own. Nobody wrote down the contract between the three.\nThis is the same pattern you see in real applications: a validator that checks shape, a sanitizer that checks a blocklist, and a sink that has its own grammar. Each layer thinks the other layer is handling it.\nThe Flag FLAG{Cr1tic4l_Think1ng} The challenge name is doing a lot of self-aware work here. The intended lesson is not “block the dollar sign.” It is “understand the sink.”\nHow to Fix It Three fixes, in increasing order of robustness:\n1. Use a function as the replacement.\nconst config = profileTemplate.replace(\"{{email}}\", () =\u003e filteredEmail(email)); A function replacement returns a literal string. $' and $` lose their magic. This is a one-line change and it closes the specific trick.\n2. Anchor the validator.\n/^[a-z0-9.!#$%\u0026'*+/=?^_`{|}~-]+@[a-z0-9.-]+\\.[a-z]{2,63}$/i The trailing $ rejects anything after the email. This is good hygiene, but it is not sufficient on its own. A stricter regex would still allow a value that breaks the config format in some other way.\n3. Do not build structured files with string templates.\nUse a real config writer, or serialize a plain object with a library that escapes values for the target format. If the output format is INI, let an INI serializer decide how to quote and escape. If the output format is YAML, use a YAML serializer. Do not teach your application to speak three grammars at once.\nThe deeper fix is the same one that applies to SQL, HTML, and shell: keep data as data, and let the serializer handle the boundary.\nClosing The email did not break git. It did not exploit a memory bug or a race condition. It simply wrote a section that git was willing to obey, using a replacement pattern that most developers have never had a reason to think about.\nThe next time you see String.replace with a user-controlled replacement, look at it for a second longer. $' is only two characters, but it is enough to start a new section.\n",
+  "wordCount" : "1316",
+  "inLanguage": "en",
+  "datePublished": "2026-11-19T12:00:00Z",
+  "dateModified": "2026-11-19T12:00:00Z",
+  "author":{
+    "@type": "Person",
+    "name": "z3ro"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://frankie7techy.github.io/public/posts/dojo-56-the-email-that-pulled-its-own-strings/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "z3ro :: CTF \u0026 Security Research",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://frankie7techy.github.io/public/favicon.ico"
+    }
+  }
+}
+</script>
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="https://frankie7techy.github.io/public/" accesskey="h" title="z3ro :: CTF &amp; Security Research (Alt + H)">z3ro :: CTF &amp; Security Research</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu">
+            <li>
+                <a href="https://frankie7techy.github.io/public/" title="Home">
+                    <span>Home</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://frankie7techy.github.io/public/posts/" title="Posts">
+                    <span>Posts</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main">
+
+<article class="post-single">
+  <header class="post-header">
+    
+    <h1 class="post-title entry-hint-parent">
+      Dojo 56: The Email That Pulled Its Own Strings
+    </h1>
+    <div class="post-description">
+      One unanchored regex, a filter that forgot the dollar sign, and JavaScript&#39;s replace() doing exactly what the documentation says. An email address becomes a git hook, and the hook prints the flag.
+    </div>
+    <div class="post-meta"><span title='2026-11-19 12:00:00 +0000 UTC'>November 19, 2026</span>&nbsp;·&nbsp;<span>7 min</span>&nbsp;·&nbsp;<span>z3ro</span>
+
+</div>
+  </header> <div class="toc">
+    <details  open>
+        <summary accesskey="c" title="(Alt + C)">
+            <span class="details">Table of Contents</span>
+        </summary>
+
+        <div class="inner"><ul>
+                <li>
+                    <a href="#challenge-overview" aria-label="Challenge Overview">Challenge Overview</a></li>
+                <li>
+                    <a href="#tldr" aria-label="TL;DR">TL;DR</a></li>
+                <li>
+                    <a href="#the-target" aria-label="The Target">The Target</a></li>
+                <li>
+                    <a href="#the-validator-only-looks-forward" aria-label="The Validator Only Looks Forward">The Validator Only Looks Forward</a></li>
+                <li>
+                    <a href="#the-filter-has-a-blind-spot" aria-label="The Filter Has a Blind Spot">The Filter Has a Blind Spot</a></li>
+                <li>
+                    <a href="#the-sink-replace-and-the-patterns-nobody-reads-about" aria-label="The Sink: replace() and the Patterns Nobody Reads About">The Sink: replace() and the Patterns Nobody Reads About</a></li>
+                <li>
+                    <a href="#building-the-payload-piece-by-piece" aria-label="Building the Payload, Piece by Piece">Building the Payload, Piece by Piece</a></li>
+                <li>
+                    <a href="#the-generated-config" aria-label="The Generated Config">The Generated Config</a></li>
+                <li>
+                    <a href="#why-this-works-so-well" aria-label="Why This Works So Well">Why This Works So Well</a></li>
+                <li>
+                    <a href="#the-flag" aria-label="The Flag">The Flag</a></li>
+                <li>
+                    <a href="#how-to-fix-it" aria-label="How to Fix It">How to Fix It</a></li>
+                <li>
+                    <a href="#closing" aria-label="Closing">Closing</a>
+                </li>
+            </ul>
+        </div>
+    </details>
+</div>
+
+  <div class="post-content"><p><img alt="A very stylish rendering of an email address that learned to pull its own strings" loading="lazy" src="/public/images/dojo-56/01_hero.svg"></p>
+<h2 id="challenge-overview">Challenge Overview<a hidden class="anchor" aria-hidden="true" href="#challenge-overview">#</a></h2>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Value</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>Platform</strong></td>
+					<td>YesWeHack Dojo</td>
+			</tr>
+			<tr>
+					<td><strong>Challenge</strong></td>
+					<td>56</td>
+			</tr>
+			<tr>
+					<td><strong>Category</strong></td>
+					<td>Web</td>
+			</tr>
+			<tr>
+					<td><strong>Theme</strong></td>
+					<td>A git profile generator with a very trusting email field</td>
+			</tr>
+			<tr>
+					<td><strong>Flag</strong></td>
+					<td><code>FLAG{Cr1tic4l_Think1ng}</code></td>
+			</tr>
+	</tbody>
+</table>
+<blockquote>
+<p><em>&ldquo;Critical Thinking Contributor&rdquo;</em></p>
+</blockquote>
+<h2 id="tldr">TL;DR<a hidden class="anchor" aria-hidden="true" href="#tldr">#</a></h2>
+<p>The app takes an email, checks it with a regex, filters a few dangerous characters, and drops the result into a <code>.gitconfig</code> template with <code>String.replace</code>.</p>
+<p>Three small things line up:</p>
+<ol>
+<li>The email regex is anchored at the start but not at the end, so trailing junk is allowed.</li>
+<li>The filter removes <code>&quot;</code>, <code>\n</code>, <code>\r</code>, and <code>\</code>, but not <code>$</code>.</li>
+<li><code>String.replace</code> treats <code>$'</code> and <code>$`</code> as special replacement patterns.</li>
+</ol>
+<p>So the email closes its own quote, starts a new <code>[hook.pwn]</code> section, adds a <code>pre-commit</code> command, and restores a clean config tail on the way out. The hook runner then does what hooks do.</p>
+<h2 id="the-target">The Target<a hidden class="anchor" aria-hidden="true" href="#the-target">#</a></h2>
+<p>The app is a tiny profile builder. You give it an email, it gives you a git profile:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ini" data-lang="ini"><span class="line"><span class="cl"><span class="na">[user] </span>
+</span></span><span class="line"><span class="cl">  <span class="na">name</span> <span class="o">=</span> <span class="s">&#34;Critical Thinking Contributor&#34; 
+</span></span></span><span class="line"><span class="cl"><span class="s">  email = &#34;{{email}}&#34; </span>
+</span></span></code></pre></div><p>That is the whole product. There is no database, no session, no admin panel. The interesting part is the template and the two functions wrapped around it.</p>
+<p>The logic looks roughly like this:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="kd">function</span> <span class="nx">validEmail</span><span class="p">(</span><span class="nx">email</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="kr">const</span> <span class="nx">regex</span> <span class="o">=</span> <span class="k">new</span> <span class="nb">RegExp</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;^[a-z0-9.!#$%&amp;&#39;*+/=?^_`{|}~-]+@[a-z0-9.-]+\\.[a-z]{2,63}&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;i&#34;</span>
+</span></span><span class="line"><span class="cl">  <span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="k">return</span> <span class="nx">regex</span><span class="p">.</span><span class="nx">test</span><span class="p">(</span><span class="nx">email</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kd">function</span> <span class="nx">filteredEmail</span><span class="p">(</span><span class="nx">email</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="k">return</span> <span class="nx">email</span>
+</span></span><span class="line"><span class="cl">    <span class="p">.</span><span class="nx">replaceAll</span><span class="p">(</span><span class="s1">&#39;&#34;&#39;</span><span class="p">,</span> <span class="s2">&#34;GOTCHA&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="p">.</span><span class="nx">replaceAll</span><span class="p">(</span><span class="s2">&#34;\n&#34;</span><span class="p">,</span> <span class="s2">&#34;NADA&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="p">.</span><span class="nx">replaceAll</span><span class="p">(</span><span class="s2">&#34;\r&#34;</span><span class="p">,</span> <span class="s2">&#34;NAW&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="p">.</span><span class="nx">replaceAll</span><span class="p">(</span><span class="s2">&#34;\\&#34;</span><span class="p">,</span> <span class="s2">&#34;NOPE&#34;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kd">function</span> <span class="nx">makeProfile</span><span class="p">(</span><span class="nx">email</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="k">return</span> <span class="nx">profileTemplate</span><span class="p">.</span><span class="nx">replace</span><span class="p">(</span><span class="s2">&#34;{{email}}&#34;</span><span class="p">,</span> <span class="nx">email</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div><p>Read those four functions in order and the bug is almost rude in how ordinary it is.</p>
+<h2 id="the-validator-only-looks-forward">The Validator Only Looks Forward<a hidden class="anchor" aria-hidden="true" href="#the-validator-only-looks-forward">#</a></h2>
+<p>Here is the regex again, with the anchors made obvious:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">^[a-z0-9.!#$%&amp;&#39;*+/=?^_`{|}~-]+@[a-z0-9.-]+\.[a-z]{2,63}
+</span></span></code></pre></div><p>There is a <code>^</code>. There is no <code>$</code>.</p>
+<p>That means the string only has to <em>start</em> with something that looks like an email. Everything after the valid prefix is ignored. This passes:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">a@b.co$&#39;[hook.pwn]#$&#39;event = pre-commit#$&#39;command = printenv FLAG#$&#39;$`a@b.co
+</span></span></code></pre></div><p>The first six characters are <code>a@b.co</code>, which is a perfectly good email. The rest is a payload wearing a fake moustache.</p>
+<p>If the regex had ended with <code>$</code>, the trailing junk would have been rejected immediately. One missing character, one very different afternoon.</p>
+<h2 id="the-filter-has-a-blind-spot">The Filter Has a Blind Spot<a hidden class="anchor" aria-hidden="true" href="#the-filter-has-a-blind-spot">#</a></h2>
+<p>The filter is not lazy. It removes four things:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Character</th>
+					<th>Replacement</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>&quot;</code></td>
+					<td><code>GOTCHA</code></td>
+			</tr>
+			<tr>
+					<td><code>\n</code></td>
+					<td><code>NADA</code></td>
+			</tr>
+			<tr>
+					<td><code>\r</code></td>
+					<td><code>NAW</code></td>
+			</tr>
+			<tr>
+					<td><code>\</code></td>
+					<td><code>NOPE</code></td>
+			</tr>
+	</tbody>
+</table>
+<p>That is a sensible list if you are thinking about config injection. Quotes break out of values. Newlines break out of lines. Backslashes escape things.</p>
+<p>But the payload does not need any of those characters. It needs <code>$</code>, <code>'</code>, <code>[</code>, <code>]</code>, and <code>#</code>. The filter leaves all five alone. It is guarding the front door while the payload climbs through the window with a ladder made of JavaScript syntax.</p>
+<h2 id="the-sink-replace-and-the-patterns-nobody-reads-about">The Sink: <code>replace()</code> and the Patterns Nobody Reads About<a hidden class="anchor" aria-hidden="true" href="#the-sink-replace-and-the-patterns-nobody-reads-about">#</a></h2>
+<p>This is the heart of the challenge.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="nx">profileTemplate</span><span class="p">.</span><span class="nx">replace</span><span class="p">(</span><span class="s2">&#34;{{email}}&#34;</span><span class="p">,</span> <span class="nx">email</span><span class="p">)</span>
+</span></span></code></pre></div><p>When the second argument is a string, JavaScript does not insert it literally. It expands a small set of replacement patterns first:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Pattern</th>
+					<th>Meaning</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>$$</code></td>
+					<td>A literal <code>$</code></td>
+			</tr>
+			<tr>
+					<td><code>$&amp;</code></td>
+					<td>The matched substring</td>
+			</tr>
+			<tr>
+					<td><code>$`</code></td>
+					<td>Everything before the match</td>
+			</tr>
+			<tr>
+					<td><code>$'</code></td>
+					<td>Everything after the match</td>
+			</tr>
+			<tr>
+					<td><code>$n</code></td>
+					<td>Capture group <em>n</em></td>
+			</tr>
+	</tbody>
+</table>
+<p>Most people know about <code>$1</code> and <code>$2</code>. Far fewer remember <code>$`</code> and <code>$'</code>, because they look like punctuation accidents. They are not accidents. They are the keys to this challenge.</p>
+<p>The template is:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">[user] 
+</span></span><span class="line"><span class="cl">  name = &#34;Critical Thinking Contributor&#34; 
+</span></span><span class="line"><span class="cl">  email = &#34;{{email}}&#34; 
+</span></span></code></pre></div><p>The match is <code>{{email}}</code>. So:</p>
+<ul>
+<li><code>$`</code> expands to everything before the match, which ends with <code>email = &quot;</code>.</li>
+<li><code>$'</code> expands to everything after the match, which is <code>&quot; </code> followed by a newline.</li>
+</ul>
+<p>That is all the payload needs. <code>$'</code> closes the quote and ends the line. <code>$`</code> opens a fresh value on the way back.</p>
+<h2 id="building-the-payload-piece-by-piece">Building the Payload, Piece by Piece<a hidden class="anchor" aria-hidden="true" href="#building-the-payload-piece-by-piece">#</a></h2>
+<p>Here is the email, split into its working parts:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">a@b.co
+</span></span><span class="line"><span class="cl">$&#39;
+</span></span><span class="line"><span class="cl">[hook.pwn]#
+</span></span><span class="line"><span class="cl">$&#39;
+</span></span><span class="line"><span class="cl">event = pre-commit#
+</span></span><span class="line"><span class="cl">$&#39;
+</span></span><span class="line"><span class="cl">command = printenv FLAG#
+</span></span><span class="line"><span class="cl">$&#39;
+</span></span><span class="line"><span class="cl">$`
+</span></span><span class="line"><span class="cl">a@b.co
+</span></span></code></pre></div><p>And here is what each piece does when <code>replace()</code> expands it:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Piece</th>
+					<th>Becomes</th>
+					<th>Job</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>a@b.co</code></td>
+					<td><code>a@b.co</code></td>
+					<td>Satisfies the regex</td>
+			</tr>
+			<tr>
+					<td><code>$'</code></td>
+					<td><code>&quot; \n</code></td>
+					<td>Closes the email quote, ends the line</td>
+			</tr>
+			<tr>
+					<td><code>[hook.pwn]#</code></td>
+					<td><code>[hook.pwn]#</code></td>
+					<td>Starts a new section; <code>#</code> comments out the leftover quote</td>
+			</tr>
+			<tr>
+					<td><code>$'</code></td>
+					<td><code>&quot; \n</code></td>
+					<td>Ends the section header line</td>
+			</tr>
+			<tr>
+					<td><code>event = pre-commit#</code></td>
+					<td><code>event = pre-commit#</code></td>
+					<td>Sets the hook event</td>
+			</tr>
+			<tr>
+					<td><code>$'</code></td>
+					<td><code>&quot; \n</code></td>
+					<td>Ends the event line</td>
+			</tr>
+			<tr>
+					<td><code>command = printenv FLAG#</code></td>
+					<td><code>command = printenv FLAG#</code></td>
+					<td>The command that runs</td>
+			</tr>
+			<tr>
+					<td><code>$'</code></td>
+					<td><code>&quot; \n</code></td>
+					<td>Ends the command line</td>
+			</tr>
+			<tr>
+					<td><code>$`</code></td>
+					<td><code>[user] ... email = &quot;</code></td>
+					<td>Restores a clean config head</td>
+			</tr>
+			<tr>
+					<td><code>a@b.co</code></td>
+					<td><code>a@b.co</code></td>
+					<td>Closes the final value</td>
+			</tr>
+	</tbody>
+</table>
+<p>The <code>#</code> is doing quiet, important work. Every <code>$'</code> drags a stray <code>&quot; </code> into the output. In git config syntax, <code>#</code> starts a comment, so the stray quote and space are ignored by the parser. The file stays syntactically valid while containing exactly the sections we want.</p>
+<p><img alt="The five stages from email string to executed hook" loading="lazy" src="/public/images/dojo-56/02_injection_flow.svg"></p>
+<h2 id="the-generated-config">The Generated Config<a hidden class="anchor" aria-hidden="true" href="#the-generated-config">#</a></h2>
+<p>This is the actual output, straight from the local emulation:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ini" data-lang="ini"><span class="line"><span class="cl"><span class="na">[user] </span>
+</span></span><span class="line"><span class="cl">  <span class="na">name</span> <span class="o">=</span> <span class="s">&#34;Critical Thinking Contributor&#34; 
+</span></span></span><span class="line"><span class="cl"><span class="s">  email = &#34;a@b.co&#34; </span>
+</span></span><span class="line"><span class="cl"><span class="na">[hook.pwn]#&#34; </span>
+</span></span><span class="line"><span class="cl"><span class="na">event</span> <span class="o">=</span> <span class="s">pre-commit#&#34; </span>
+</span></span><span class="line"><span class="cl"><span class="na">command</span> <span class="o">=</span> <span class="s">printenv FLAG#&#34; </span>
+</span></span><span class="line"><span class="cl"><span class="na">[user] </span>
+</span></span><span class="line"><span class="cl">  <span class="na">name</span> <span class="o">=</span> <span class="s">&#34;Critical Thinking Contributor&#34; 
+</span></span></span><span class="line"><span class="cl"><span class="s">  email = &#34;a@b.co&#34; </span>
+</span></span></code></pre></div><p>It looks messy to a human. It looks perfectly reasonable to a config parser:</p>
+<ul>
+<li><code>[user]</code> has a name and an email.</li>
+<li><code>[hook.pwn]</code> has an event and a command.</li>
+<li>The <code>#&quot;</code> tails are comments.</li>
+<li>The second <code>[user]</code> section is a harmless duplicate.</li>
+</ul>
+<p>The app&rsquo;s hook runner reads <code>[hook.*]</code> sections, matches the event to the current git operation, and runs the command. The operation is a pre-commit check. The command is <code>printenv FLAG</code>.</p>
+<p>The flag is in the environment. The hook prints it. Game over.</p>
+<h2 id="why-this-works-so-well">Why This Works So Well<a hidden class="anchor" aria-hidden="true" href="#why-this-works-so-well">#</a></h2>
+<p>The bug is not one dramatic mistake. It is three ordinary decisions that are each defensible on their own:</p>
+<ul>
+<li>The regex is anchored at the start, which feels strict.</li>
+<li>The filter blocks the characters people usually use for injection.</li>
+<li><code>replace()</code> is used with a string, which is the most common way to write it.</li>
+</ul>
+<p>The failure is in the composition. The validator allows trailing data. The filter does not know what the sink considers special. The sink has a mini-language of its own. Nobody wrote down the contract between the three.</p>
+<p>This is the same pattern you see in real applications: a validator that checks shape, a sanitizer that checks a blocklist, and a sink that has its own grammar. Each layer thinks the other layer is handling it.</p>
+<h2 id="the-flag">The Flag<a hidden class="anchor" aria-hidden="true" href="#the-flag">#</a></h2>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">FLAG{Cr1tic4l_Think1ng}
+</span></span></code></pre></div><p>The challenge name is doing a lot of self-aware work here. The intended lesson is not &ldquo;block the dollar sign.&rdquo; It is &ldquo;understand the sink.&rdquo;</p>
+<h2 id="how-to-fix-it">How to Fix It<a hidden class="anchor" aria-hidden="true" href="#how-to-fix-it">#</a></h2>
+<p>Three fixes, in increasing order of robustness:</p>
+<p><strong>1. Use a function as the replacement.</strong></p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="kr">const</span> <span class="nx">config</span> <span class="o">=</span> <span class="nx">profileTemplate</span><span class="p">.</span><span class="nx">replace</span><span class="p">(</span><span class="s2">&#34;{{email}}&#34;</span><span class="p">,</span> <span class="p">()</span> <span class="p">=&gt;</span> <span class="nx">filteredEmail</span><span class="p">(</span><span class="nx">email</span><span class="p">));</span>
+</span></span></code></pre></div><p>A function replacement returns a literal string. <code>$'</code> and <code>$`</code> lose their magic. This is a one-line change and it closes the specific trick.</p>
+<p><strong>2. Anchor the validator.</strong></p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="sr">/^[a-z0-9.!#$%&amp;&#39;*+/=?^_`{|}~-]+@[a-z0-9.-]+\.[a-z]{2,63}$/i</span>
+</span></span></code></pre></div><p>The trailing <code>$</code> rejects anything after the email. This is good hygiene, but it is not sufficient on its own. A stricter regex would still allow a value that breaks the config format in some other way.</p>
+<p><strong>3. Do not build structured files with string templates.</strong></p>
+<p>Use a real config writer, or serialize a plain object with a library that escapes values for the target format. If the output format is INI, let an INI serializer decide how to quote and escape. If the output format is YAML, use a YAML serializer. Do not teach your application to speak three grammars at once.</p>
+<p>The deeper fix is the same one that applies to SQL, HTML, and shell: keep data as data, and let the serializer handle the boundary.</p>
+<h2 id="closing">Closing<a hidden class="anchor" aria-hidden="true" href="#closing">#</a></h2>
+<p>The email did not break git. It did not exploit a memory bug or a race condition. It simply wrote a section that git was willing to obey, using a replacement pattern that most developers have never had a reason to think about.</p>
+<p>The next time you see <code>String.replace</code> with a user-controlled replacement, look at it for a second longer. <code>$'</code> is only two characters, but it is enough to start a new section.</p>
+<p><img alt="The hook, the string, and the very pleased email" loading="lazy" src="/public/images/dojo-56/03_patterns.svg"></p>
+
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+      <li><a href="https://frankie7techy.github.io/public/tags/ctf/">CTF</a></li>
+      <li><a href="https://frankie7techy.github.io/public/tags/web/">Web</a></li>
+      <li><a href="https://frankie7techy.github.io/public/tags/javascript/">JavaScript</a></li>
+      <li><a href="https://frankie7techy.github.io/public/tags/appsec/">AppSec</a></li>
+    </ul>
+  </footer>
+</article>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="https://frankie7techy.github.io/public/">z3ro :: CTF &amp; Security Research</a></span> · 
+
+    <span>
+        Powered by
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+<script>
+    document.querySelectorAll('pre > code').forEach((codeblock) => {
+        const container = codeblock.parentNode.parentNode;
+
+        const copybutton = document.createElement('button');
+        copybutton.classList.add('copy-code');
+        copybutton.innerHTML = 'copy';
+
+        function copyingDone() {
+            copybutton.innerHTML = 'copied!';
+            setTimeout(() => {
+                copybutton.innerHTML = 'copy';
+            }, 2000);
+        }
+
+        copybutton.addEventListener('click', (cb) => {
+            if ('clipboard' in navigator) {
+                navigator.clipboard.writeText(codeblock.textContent);
+                copyingDone();
+                return;
+            }
+
+            const range = document.createRange();
+            range.selectNodeContents(codeblock);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            try {
+                document.execCommand('copy');
+                copyingDone();
+            } catch (e) { };
+            selection.removeRange(range);
+        });
+
+        if (container.classList.contains("highlight")) {
+            container.appendChild(copybutton);
+        } else if (container.parentNode.firstChild == container) {
+            
+        } else if (codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.nodeName == "TABLE") {
+            
+            codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.appendChild(copybutton);
+        } else {
+            
+            codeblock.parentNode.appendChild(copybutton);
+        }
+    });
+</script>
+</body>
+
+</html>

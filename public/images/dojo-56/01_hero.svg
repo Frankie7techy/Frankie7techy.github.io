@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Anime style hacker girl with a laptop, a giant email symbol, and a git branch">
+  <defs>
+    <radialGradient id="bgTeal" cx="0.85" cy="0.15" r="0.75">
+      <stop offset="0" stop-color="#0e3b3a" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#070b14" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bgViolet" cx="0.1" cy="0.9" r="0.7">
+      <stop offset="0" stop-color="#2a1450" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#070b14" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hairGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1a2336"/>
+      <stop offset="0.6" stop-color="#121a2b"/>
+      <stop offset="1" stop-color="#2a1b45"/>
+    </linearGradient>
+    <linearGradient id="hoodieGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#233049"/>
+      <stop offset="1" stop-color="#141c2b"/>
+    </linearGradient>
+    <linearGradient id="textGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.55" stop-color="#8ef7dd"/>
+      <stop offset="1" stop-color="#c4b5fd"/>
+    </linearGradient>
+    <linearGradient id="screenGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2b2a"/>
+      <stop offset="1" stop-color="#101a2c"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="10" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softGlow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="22"/>
+    </filter>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#2dd4bf" stroke-opacity="0.10" stroke-width="1"/>
+    </pattern>
+    <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#8ef7dd" fill-opacity="0.14"/>
+    </pattern>
+  </defs>
+
+  <rect width="1280" height="720" fill="#070b14"/>
+  <rect width="1280" height="720" fill="url(#bgTeal)"/>
+  <rect width="1280" height="720" fill="url(#bgViolet)"/>
+  <rect width="1280" height="720" fill="url(#grid)"/>
+  <rect x="640" y="0" width="640" height="720" fill="url(#dots)" opacity="0.6"/>
+
+  <!-- git branch decoration -->
+  <g opacity="0.55">
+    <path d="M690 640 C 860 640, 900 600, 1040 600 S 1180 560, 1230 560" fill="none" stroke="#35f0c0" stroke-width="3" stroke-dasharray="1 0"/>
+    <path d="M900 620 C 930 560, 980 540, 1040 520" fill="none" stroke="#a78bfa" stroke-width="3"/>
+    <circle cx="690" cy="640" r="9" fill="#0b1220" stroke="#35f0c0" stroke-width="3"/>
+    <circle cx="900" cy="620" r="9" fill="#0b1220" stroke="#35f0c0" stroke-width="3"/>
+    <circle cx="1040" cy="600" r="9" fill="#0b1220" stroke="#35f0c0" stroke-width="3"/>
+    <circle cx="1230" cy="560" r="9" fill="#0b1220" stroke="#35f0c0" stroke-width="3"/>
+    <circle cx="1040" cy="520" r="7" fill="#0b1220" stroke="#a78bfa" stroke-width="3"/>
+  </g>
+
+  <!-- glow behind character -->
+  <ellipse cx="430" cy="520" rx="270" ry="180" fill="#0f766e" opacity="0.22" filter="url(#softGlow)"/>
+
+  <!-- giant at sign -->
+  <g opacity="0.5">
+    <circle cx="1040" cy="205" r="112" fill="none" stroke="#8ef7dd" stroke-width="2" stroke-opacity="0.5"/>
+    <circle cx="1040" cy="205" r="88" fill="none" stroke="#8ef7dd" stroke-width="1" stroke-opacity="0.25"/>
+    <text x="1040" y="272" text-anchor="middle" font-family="Georgia, serif" font-size="190" fill="none" stroke="#8ef7dd" stroke-width="2.5" stroke-opacity="0.75">@</text>
+  </g>
+
+  <!-- character -->
+  <g>
+    <!-- back hair -->
+    <path d="M318 330 C 300 235, 330 138, 420 128 C 512 118, 548 210, 540 330 C 536 392, 512 430, 494 448 L 470 392 C 500 340, 500 250, 470 206 C 440 170, 380 170, 352 210 C 330 245, 334 330, 358 382 L 330 430 C 318 398, 312 364, 318 330 Z" fill="url(#hairGrad)"/>
+    <path d="M330 300 C 322 220, 360 160, 424 156 C 490 152, 528 210, 524 300 C 520 372, 502 408, 492 420" fill="none" stroke="#7c3aed" stroke-opacity="0.45" stroke-width="6"/>
+
+    <!-- neck -->
+    <path d="M394 366 L 446 366 L 452 438 C 434 456, 406 456, 388 438 Z" fill="#e8b79e"/>
+    <path d="M394 366 L 446 366 L 444 400 C 428 412, 410 412, 396 400 Z" fill="#d79c83" opacity="0.6"/>
+
+    <!-- head -->
+    <ellipse cx="420" cy="286" rx="86" ry="98" fill="#f6d4bf"/>
+    <path d="M420 384 C 382 384, 352 352, 346 314 C 372 336, 396 342, 420 342 C 444 342, 468 336, 494 314 C 488 352, 458 384, 420 384 Z" fill="#e8b79e" opacity="0.45"/>
+
+    <!-- ears -->
+    <ellipse cx="334" cy="300" rx="14" ry="22" fill="#f0c5ad"/>
+    <ellipse cx="506" cy="300" rx="14" ry="22" fill="#f0c5ad"/>
+
+    <!-- bangs -->
+    <path d="M336 258 C 350 196, 396 168, 438 170 C 486 172, 512 208, 510 264 C 492 236, 470 222, 446 222 C 420 222, 402 236, 390 258 C 378 278, 362 286, 346 282 C 340 276, 336 268, 336 258 Z" fill="url(#hairGrad)"/>
+    <path d="M360 226 C 382 206, 410 198, 438 202 C 464 206, 486 220, 498 244 L 506 268 C 486 244, 462 234, 438 234 C 412 234, 390 246, 374 268 Z" fill="#2a1b45" opacity="0.75"/>
+    <path d="M338 262 C 344 300, 342 338, 330 366 L 360 352 C 366 316, 366 282, 358 250 Z" fill="url(#hairGrad)"/>
+    <path d="M506 258 C 510 300, 514 336, 526 360 L 496 350 C 490 314, 490 280, 496 248 Z" fill="url(#hairGrad)"/>
+
+    <!-- eyebrows -->
+    <path d="M370 282 C 380 276, 396 276, 406 282" fill="none" stroke="#3b2a3a" stroke-width="4" stroke-linecap="round"/>
+    <path d="M434 282 C 444 276, 460 276, 470 282" fill="none" stroke="#3b2a3a" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- eyes -->
+    <g>
+      <ellipse cx="388" cy="306" rx="18" ry="12" fill="#fdf7f2"/>
+      <ellipse cx="452" cy="306" rx="18" ry="12" fill="#fdf7f2"/>
+      <circle cx="390" cy="307" r="7.5" fill="#28d3b5"/>
+      <circle cx="450" cy="307" r="7.5" fill="#28d3b5"/>
+      <circle cx="390" cy="307" r="3.4" fill="#0b1220"/>
+      <circle cx="450" cy="307" r="3.4" fill="#0b1220"/>
+      <circle cx="393" cy="304" r="2.2" fill="#ffffff"/>
+      <circle cx="453" cy="304" r="2.2" fill="#ffffff"/>
+      <path d="M370 306 C 378 296, 398 296, 406 306" fill="none" stroke="#2a1b2a" stroke-width="3" stroke-linecap="round"/>
+      <path d="M434 306 C 442 296, 462 296, 470 306" fill="none" stroke="#2a1b2a" stroke-width="3" stroke-linecap="round"/>
+    </g>
+
+    <!-- nose and mouth -->
+    <path d="M420 322 C 416 330, 416 334, 422 336" fill="none" stroke="#d79c83" stroke-width="3" stroke-linecap="round"/>
+    <path d="M408 352 C 416 358, 424 358, 432 352" fill="none" stroke="#b06a63" stroke-width="3" stroke-linecap="round"/>
+    <path d="M408 352 C 416 350, 424 350, 432 352" fill="#e89a92" opacity="0.7"/>
+
+    <!-- headphones -->
+    <path d="M332 292 C 330 214, 366 168, 420 168 C 474 168, 510 214, 508 292" fill="none" stroke="#0f172a" stroke-width="16" stroke-linecap="round"/>
+    <path d="M332 292 C 330 214, 366 168, 420 168 C 474 168, 510 214, 508 292" fill="none" stroke="#35f0c0" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+    <rect x="312" y="278" width="40" height="58" rx="18" fill="#111a2b" stroke="#35f0c0" stroke-width="3"/>
+    <rect x="488" y="278" width="40" height="58" rx="18" fill="#111a2b" stroke="#35f0c0" stroke-width="3"/>
+    <rect x="322" y="288" width="20" height="38" rx="10" fill="#0b1220"/>
+    <rect x="498" y="288" width="20" height="38" rx="10" fill="#0b1220"/>
+
+    <!-- hoodie -->
+    <path d="M250 720 L 262 590 C 270 520, 330 480, 420 474 C 510 480, 570 520, 578 590 L 590 720 Z" fill="url(#hoodieGrad)"/>
+    <path d="M330 510 C 356 548, 386 566, 420 566 C 454 566, 484 548, 510 510 C 512 570, 500 610, 470 636 L 370 636 C 340 610, 328 570, 330 510 Z" fill="#0f1726" opacity="0.85"/>
+    <path d="M420 560 L 420 720" stroke="#2dd4bf" stroke-width="2" stroke-opacity="0.35"/>
+    <path d="M392 566 C 392 606, 394 642, 400 676" fill="none" stroke="#35f0c0" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+    <path d="M448 566 C 448 606, 446 642, 440 676" fill="none" stroke="#a78bfa" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+    <circle cx="400" cy="682" r="7" fill="#35f0c0"/>
+    <circle cx="440" cy="682" r="7" fill="#a78bfa"/>
+
+    <!-- laptop -->
+    <path d="M276 566 L 574 566 L 618 692 L 238 692 Z" fill="#0b1220" stroke="#2dd4bf" stroke-opacity="0.4" stroke-width="2"/>
+    <path d="M300 582 L 552 582 L 582 664 L 268 664 Z" fill="url(#screenGrad)"/>
+    <g opacity="0.85">
+      <rect x="316" y="598" width="120" height="7" rx="3" fill="#35f0c0"/>
+      <rect x="316" y="614" width="190" height="7" rx="3" fill="#2dd4bf" opacity="0.7"/>
+      <rect x="316" y="630" width="90" height="7" rx="3" fill="#a78bfa" opacity="0.8"/>
+      <rect x="316" y="646" width="150" height="7" rx="3" fill="#fbbf24" opacity="0.7"/>
+      <rect x="420" y="614" width="60" height="7" rx="3" fill="#f472b6" opacity="0.7"/>
+    </g>
+    <path d="M238 692 L 618 692" stroke="#5eead4" stroke-width="4" opacity="0.5"/>
+
+    <!-- hands -->
+    <ellipse cx="300" cy="646" rx="26" ry="18" fill="#f6d4bf"/>
+    <ellipse cx="540" cy="646" rx="26" ry="18" fill="#f6d4bf"/>
+  </g>
+
+  <!-- right side text -->
+  <g>
+    <text x="720" y="118" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="6" fill="#35f0c0">YESWEHACK DOJO</text>
+    <text x="720" y="146" font-family="Segoe UI, Arial, sans-serif" font-size="14" letter-spacing="4" fill="#8fa3b8">WEB / JAVASCRIPT</text>
+    <text x="716" y="330" font-family="Segoe UI, Arial, sans-serif" font-size="104" font-weight="800" letter-spacing="-2" fill="url(#textGrad)">DOJO 56</text>
+    <text x="720" y="382" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="600" letter-spacing="2.5" fill="#c7d2e0">THE EMAIL THAT PULLED</text>
+    <text x="720" y="414" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="600" letter-spacing="2.5" fill="#c7d2e0">ITS OWN STRINGS</text>
+
+    <g>
+      <rect x="720" y="462" width="250" height="64" rx="14" fill="#0e2a28" stroke="#35f0c0" stroke-width="2"/>
+      <text x="744" y="505" font-family="Consolas, monospace" font-size="34" font-weight="700" fill="#8ef7dd">$'</text>
+      <text x="800" y="502" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#9fb3c8">= the template tail</text>
+    </g>
+    <g>
+      <rect x="990" y="462" width="212" height="64" rx="14" fill="#1b1430" stroke="#a78bfa" stroke-width="2"/>
+      <text x="1014" y="505" font-family="Consolas, monospace" font-size="34" font-weight="700" fill="#c4b5fd">$`</text>
+      <text x="1064" y="502" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#b8c4d4">= the template head</text>
+    </g>
+
+    <text x="720" y="570" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#8fa3b8">one unanchored regex</text>
+    <text x="720" y="594" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#8fa3b8">one filter with a blind spot</text>
+    <text x="720" y="618" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#8fa3b8">one replacement pattern nobody reads</text>
+  </g>
+</svg>
