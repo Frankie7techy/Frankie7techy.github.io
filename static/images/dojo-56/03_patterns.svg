@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 560" width="1280" height="560" role="img" aria-label="JavaScript replacement pattern cheat sheet and the head match tail split">
+  <defs>
+    <pattern id="grid3" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#2dd4bf" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+    <filter id="shadow3" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="560" fill="#070b14"/>
+  <rect width="1280" height="560" fill="url(#grid3)"/>
+
+  <text x="42" y="60" font-family="Segoe UI, Arial, sans-serif" font-size="31" font-weight="800" fill="#ffffff">JAVASCRIPT REPLACEMENT PATTERNS</text>
+  <text x="42" y="90" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#8fa3b8">String.prototype.replace treats its second argument as a template, not as plain text.</text>
+
+  <!-- left: pattern table -->
+  <g>
+    <rect x="42" y="118" width="566" height="54" rx="12" fill="#0c1422" stroke="#22d3ee" stroke-opacity="0.35"/>
+    <text x="66" y="152" font-family="Consolas, monospace" font-size="24" font-weight="700" fill="#9beef7">$$</text>
+    <text x="210" y="151" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#c7d2e0">a literal dollar sign</text>
+  </g>
+  <g>
+    <rect x="42" y="182" width="566" height="54" rx="12" fill="#0c1422" stroke="#22d3ee" stroke-opacity="0.35"/>
+    <text x="66" y="216" font-family="Consolas, monospace" font-size="24" font-weight="700" fill="#9beef7">$&amp;</text>
+    <text x="210" y="215" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#c7d2e0">the matched substring</text>
+  </g>
+  <g filter="url(#shadow3)">
+    <rect x="42" y="246" width="566" height="54" rx="12" fill="#1b1430" stroke="#a78bfa" stroke-width="1.5"/>
+    <text x="66" y="280" font-family="Consolas, monospace" font-size="24" font-weight="700" fill="#c4b5fd">$`</text>
+    <text x="210" y="279" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#ddd6fe">everything before the match</text>
+    <text x="536" y="279" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#c4b5fd">HEAD</text>
+  </g>
+  <g filter="url(#shadow3)">
+    <rect x="42" y="310" width="566" height="54" rx="12" fill="#132a1e" stroke="#34d399" stroke-width="1.5"/>
+    <text x="66" y="344" font-family="Consolas, monospace" font-size="24" font-weight="700" fill="#8ef7dd">$'</text>
+    <text x="210" y="343" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#bbf7d0">everything after the match</text>
+    <text x="536" y="343" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#8ef7dd">TAIL</text>
+  </g>
+  <g>
+    <rect x="42" y="374" width="566" height="54" rx="12" fill="#0c1422" stroke="#22d3ee" stroke-opacity="0.35"/>
+    <text x="66" y="408" font-family="Consolas, monospace" font-size="24" font-weight="700" fill="#9beef7">$1</text>
+    <text x="210" y="407" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#c7d2e0">capture group 1</text>
+  </g>
+
+  <text x="42" y="474" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#8fa3b8">Only the last two rows matter here. The rest are the usual suspects.</text>
+  <text x="42" y="500" font-family="Consolas, monospace" font-size="14" fill="#5eead4">replace("{{email}}", () =&gt; email)</text>
+  <text x="42" y="522" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#8fa3b8">disables the pattern language in one line.</text>
+
+  <!-- right: head match tail -->
+  <g>
+    <rect x="640" y="118" width="598" height="400" rx="18" fill="#0b1220" stroke="#2dd4bf" stroke-opacity="0.3"/>
+    <text x="670" y="158" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#e6edf5">ONE MATCH, TWO HALVES</text>
+    <text x="670" y="184" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#8fa3b8">The template is split at the match. The payload becomes the new middle.</text>
+
+    <rect x="670" y="210" width="300" height="56" rx="10" fill="#1b1430" stroke="#a78bfa" stroke-width="1.5"/>
+    <text x="820" y="245" text-anchor="middle" font-family="Consolas, monospace" font-size="16" fill="#c4b5fd">head</text>
+    <rect x="970" y="210" width="96" height="56" rx="10" fill="#2a1d02" stroke="#fbbf24" stroke-width="1.5"/>
+    <text x="1018" y="245" text-anchor="middle" font-family="Consolas, monospace" font-size="14" fill="#fde68a">{{email}}</text>
+    <rect x="1066" y="210" width="142" height="56" rx="10" fill="#132a1e" stroke="#34d399" stroke-width="1.5"/>
+    <text x="1137" y="245" text-anchor="middle" font-family="Consolas, monospace" font-size="16" fill="#8ef7dd">tail</text>
+
+    <path d="M820 272 L 820 300" stroke="#a78bfa" stroke-width="2"/>
+    <text x="820" y="322" text-anchor="middle" font-family="Consolas, monospace" font-size="15" fill="#c4b5fd">$`</text>
+    <text x="820" y="342" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#9fb3c8">[user] ... email = "</text>
+
+    <path d="M1137 272 L 1137 300" stroke="#34d399" stroke-width="2"/>
+    <text x="1137" y="322" text-anchor="middle" font-family="Consolas, monospace" font-size="15" fill="#8ef7dd">$'</text>
+    <text x="1137" y="342" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#9fb3c8">" and a newline</text>
+
+    <rect x="670" y="366" width="538" height="122" rx="10" fill="#081019" stroke="#22d3ee" stroke-opacity="0.3"/>
+    <text x="688" y="394" font-family="Consolas, monospace" font-size="13" fill="#8ef7dd">email = "a@b.co"</text>
+    <text x="688" y="416" font-family="Consolas, monospace" font-size="13" fill="#c4b5fd">[hook.pwn]</text>
+    <text x="688" y="438" font-family="Consolas, monospace" font-size="13" fill="#e6edf5">event = pre-commit</text>
+    <text x="688" y="460" font-family="Consolas, monospace" font-size="13" fill="#e6edf5">command = printenv FLAG</text>
+    <text x="688" y="481" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#6b7a90">the # tails are comments, so the file stays valid</text>
+  </g>
+</svg>

@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 620" width="1280" height="620" role="img" aria-label="Five stage flow from an email string to an executed git hook">
+  <defs>
+    <pattern id="grid2" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#2dd4bf" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="banner" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0d2a2a"/>
+      <stop offset="1" stop-color="#1a1430"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="620" fill="#070b14"/>
+  <rect width="1280" height="620" fill="url(#grid2)"/>
+
+  <text x="42" y="62" font-family="Segoe UI, Arial, sans-serif" font-size="32" font-weight="800" fill="#ffffff" letter-spacing="1">THE FIVE-STAGE EMAIL</text>
+  <text x="42" y="94" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#8fa3b8">A valid address, a missing anchor, a blind spot, and one replacement pattern.</text>
+
+  <!-- connectors -->
+  <g stroke="#2dd4bf" stroke-width="3" fill="none" opacity="0.8">
+    <path d="M262 292 L 278 292"/><path d="M274 286 L 280 292 L 274 298"/>
+    <path d="M502 292 L 518 292"/><path d="M514 286 L 520 292 L 514 298"/>
+    <path d="M742 292 L 758 292"/><path d="M754 286 L 760 292 L 754 298"/>
+    <path d="M982 292 L 998 292"/><path d="M994 286 L 1000 292 L 994 298"/>
+  </g>
+
+  <!-- card 1 -->
+  <g filter="url(#cardShadow)">
+    <rect x="42" y="130" width="216" height="318" rx="16" fill="#0c1422" stroke="#22d3ee" stroke-opacity="0.65" stroke-width="1.5"/>
+  </g>
+  <circle cx="70" cy="164" r="16" fill="#22d3ee"/>
+  <text x="70" y="170" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="800" fill="#06202a">1</text>
+  <text x="96" y="170" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#9beef7">INPUT</text>
+  <text x="62" y="210" font-family="Consolas, monospace" font-size="14" fill="#e6edf5">a@b.co</text>
+  <text x="62" y="236" font-family="Consolas, monospace" font-size="13" fill="#c4b5fd">$'[hook.pwn]#</text>
+  <text x="62" y="260" font-family="Consolas, monospace" font-size="13" fill="#c4b5fd">$'event = pre-commit#</text>
+  <text x="62" y="284" font-family="Consolas, monospace" font-size="13" fill="#c4b5fd">$'command = printenv FLAG#</text>
+  <text x="62" y="308" font-family="Consolas, monospace" font-size="13" fill="#c4b5fd">$'$`a@b.co</text>
+  <text x="62" y="352" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#8fa3b8">The first six characters</text>
+  <text x="62" y="372" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#8fa3b8">are a perfectly good</text>
+  <text x="62" y="392" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#8fa3b8">email address.</text>
+  <text x="62" y="424" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#5eead4">the payload wears a moustache</text>
+
+  <!-- card 2 -->
+  <g filter="url(#cardShadow)">
+    <rect x="282" y="130" width="216" height="318" rx="16" fill="#0c1422" stroke="#fbbf24" stroke-opacity="0.65" stroke-width="1.5"/>
+  </g>
+  <circle cx="310" cy="164" r="16" fill="#fbbf24"/>
+  <text x="310" y="170" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="800" fill="#2a1d02">2</text>
+  <text x="336" y="170" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#fde68a">VALIDATE</text>
+  <text x="302" y="210" font-family="Consolas, monospace" font-size="12" fill="#e6edf5">^[a-z0-9...]+@</text>
+  <text x="302" y="230" font-family="Consolas, monospace" font-size="12" fill="#e6edf5">[a-z0-9.-]+\\.[a-z]{2,63}</text>
+  <text x="302" y="266" font-family="Consolas, monospace" font-size="13" fill="#34d399">.test(email) -&gt; true</text>
+  <g>
+    <rect x="300" y="292" width="180" height="34" rx="8" fill="#132a1e" stroke="#34d399" stroke-opacity="0.6"/>
+    <text x="312" y="314" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#86efac">starts with an email</text>
+  </g>
+  <g>
+    <rect x="300" y="336" width="180" height="34" rx="8" fill="#2a1215" stroke="#ff6b81" stroke-opacity="0.6"/>
+    <text x="312" y="358" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#ffb3bd">no $ end anchor</text>
+  </g>
+  <text x="302" y="404" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#8fa3b8">Trailing data is not</text>
+  <text x="302" y="424" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#8fa3b8">looked at.</text>
+
+  <!-- card 3 -->
+  <g filter="url(#cardShadow)">
+    <rect x="522" y="130" width="216" height="318" rx="16" fill="#0c1422" stroke="#f472b6" stroke-opacity="0.65" stroke-width="1.5"/>
+  </g>
+  <circle cx="550" cy="164" r="16" fill="#f472b6"/>
+  <text x="550" y="170" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="800" fill="#2a0716">3</text>
+  <text x="576" y="170" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#fbcfe8">FILTER</text>
+  <text x="542" y="210" font-family="Consolas, monospace" font-size="13" fill="#86efac">"  -&gt; GOTCHA</text>
+  <text x="542" y="234" font-family="Consolas, monospace" font-size="13" fill="#86efac">\\n -&gt; NADA</text>
+  <text x="542" y="258" font-family="Consolas, monospace" font-size="13" fill="#86efac">\\r -&gt; NAW</text>
+  <text x="542" y="282" font-family="Consolas, monospace" font-size="13" fill="#86efac">\\  -&gt; NOPE</text>
+  <text x="542" y="318" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#ff8aa0">$  -&gt; untouched</text>
+  <g>
+    <rect x="540" y="340" width="180" height="52" rx="8" fill="#2a1215" stroke="#ff6b81" stroke-opacity="0.5"/>
+    <text x="552" y="362" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#ffb3bd">Four characters blocked.</text>
+    <text x="552" y="380" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#ffb3bd">The special one is not.</text>
+  </g>
+  <text x="542" y="424" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#8fa3b8">A blocklist is a guess.</text>
+
+  <!-- card 4 -->
+  <g filter="url(#cardShadow)">
+    <rect x="762" y="130" width="216" height="318" rx="16" fill="#0c1422" stroke="#a78bfa" stroke-opacity="0.65" stroke-width="1.5"/>
+  </g>
+  <circle cx="790" cy="164" r="16" fill="#a78bfa"/>
+  <text x="790" y="170" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="800" fill="#1c1233">4</text>
+  <text x="816" y="170" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#ddd6fe">REPLACE</text>
+  <text x="782" y="210" font-family="Consolas, monospace" font-size="12" fill="#e6edf5">replace("{{email}}",</text>
+  <text x="782" y="228" font-family="Consolas, monospace" font-size="12" fill="#e6edf5">        email)</text>
+  <g>
+    <rect x="780" y="252" width="180" height="52" rx="8" fill="#132a1e" stroke="#34d399" stroke-opacity="0.6"/>
+    <text x="792" y="274" font-family="Consolas, monospace" font-size="14" fill="#8ef7dd">$'  -&gt; tail</text>
+    <text x="792" y="292" font-family="Consolas, monospace" font-size="12" fill="#86efac">" \\n</text>
+  </g>
+  <g>
+    <rect x="780" y="316" width="180" height="52" rx="8" fill="#1b1430" stroke="#a78bfa" stroke-opacity="0.6"/>
+    <text x="792" y="338" font-family="Consolas, monospace" font-size="14" fill="#c4b5fd">$`  -&gt; head</text>
+    <text x="792" y="356" font-family="Consolas, monospace" font-size="12" fill="#ddd6fe">[user] ... email = "</text>
+  </g>
+  <text x="782" y="404" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#8fa3b8">The second argument</text>
+  <text x="782" y="424" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#8fa3b8">is not literal.</text>
+
+  <!-- card 5 -->
+  <g filter="url(#cardShadow)">
+    <rect x="1002" y="130" width="216" height="318" rx="16" fill="#0c1422" stroke="#34d399" stroke-opacity="0.65" stroke-width="1.5"/>
+  </g>
+  <circle cx="1030" cy="164" r="16" fill="#34d399"/>
+  <text x="1030" y="170" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="800" fill="#052e1f">5</text>
+  <text x="1056" y="170" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#a7f3d0">CONFIG</text>
+  <text x="1022" y="210" font-family="Consolas, monospace" font-size="13" fill="#8ef7dd">[hook.pwn]</text>
+  <text x="1022" y="234" font-family="Consolas, monospace" font-size="13" fill="#e6edf5">event = pre-commit</text>
+  <text x="1022" y="258" font-family="Consolas, monospace" font-size="13" fill="#e6edf5">command = printenv</text>
+  <text x="1022" y="278" font-family="Consolas, monospace" font-size="13" fill="#e6edf5">          FLAG</text>
+  <text x="1022" y="304" font-family="Consolas, monospace" font-size="12" fill="#6b7a90">#"  (ignored)</text>
+  <g>
+    <rect x="1020" y="336" width="180" height="52" rx="8" fill="#132a1e" stroke="#34d399" stroke-opacity="0.5"/>
+    <text x="1032" y="358" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#86efac">Valid INI. A human</text>
+    <text x="1032" y="376" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#86efac">would call it messy.</text>
+  </g>
+  <text x="1022" y="424" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#8fa3b8">The parser disagrees.</text>
+
+  <!-- bottom banner -->
+  <g>
+    <rect x="42" y="490" width="1196" height="92" rx="18" fill="url(#banner)" stroke="#35f0c0" stroke-opacity="0.55" stroke-width="1.5"/>
+    <text x="72" y="535" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="3" fill="#5eead4">THE PAYOFF</text>
+    <text x="72" y="562" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#9fb3c8">pre-commit fires, the hook runner reads the command, and the environment answers.</text>
+    <g>
+      <rect x="700" y="512" width="170" height="48" rx="10" fill="#0b1220" stroke="#fbbf24" stroke-opacity="0.6"/>
+      <text x="785" y="543" text-anchor="middle" font-family="Consolas, monospace" font-size="15" fill="#fde68a">pre-commit</text>
+    </g>
+    <path d="M880 536 L 902 536" stroke="#5eead4" stroke-width="3"/>
+    <path d="M896 530 L 904 536 L 896 542" fill="#5eead4"/>
+    <g>
+      <rect x="912" y="512" width="196" height="48" rx="10" fill="#0b1220" stroke="#a78bfa" stroke-opacity="0.6"/>
+      <text x="1010" y="543" text-anchor="middle" font-family="Consolas, monospace" font-size="15" fill="#ddd6fe">printenv FLAG</text>
+    </g>
+    <text x="1130" y="543" font-family="Consolas, monospace" font-size="17" font-weight="700" fill="#8ef7dd">FLAG{...}</text>
+  </g>
+</svg>
