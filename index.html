@@ -1024,6 +1024,246 @@ footer .ascii { color: var(--green); margin-bottom: 1rem; font-size: 0.6rem; lin
 /* dim hof items */
 .hof-item.dim { color: var(--text-dim); font-size: 0.85rem; }
 
+/* ===== z3r0-tan : original anime mascot in the hero ===== */
+.hero {
+  max-width: 1220px;
+  margin: 0 auto;
+  justify-content: space-between;
+  text-align: left;
+  gap: 2rem;
+}
+.hero-content { flex: 1; min-width: 0; max-width: 720px; }
+.hero-status { justify-content: flex-start; flex-wrap: wrap; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 1rem; }
+.hero-mascot {
+  flex: 0 0 330px;
+  max-width: 330px;
+  opacity: 0;
+  animation: fadeInUp 0.9s 1.3s forwards;
+  position: relative;
+}
+.hero-mascot svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 0 26px rgba(0, 255, 65, 0.2));
+  animation: mascotFloat 5.5s ease-in-out infinite;
+}
+@keyframes mascotFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+/* ===== new project cards ===== */
+.project-card-new { border-color: rgba(0, 212, 255, 0.22); }
+.project-card-new::before { background: linear-gradient(90deg, var(--cyan), var(--green)); }
+.project-card-new:hover {
+  border-color: var(--cyan);
+  box-shadow: 0 0 30px rgba(0, 212, 255, 0.1), inset 0 0 40px rgba(0, 255, 65, 0.03);
+  transform: translateY(-3px);
+}
+.project-badge.badge-new {
+  border-color: var(--cyan);
+  color: var(--cyan);
+  background: rgba(0, 212, 255, 0.06);
+}
+
+/* ===== skill monitor : top-style bars ===== */
+.skill-load {
+  background: rgba(5, 12, 8, 0.86);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.2rem 1.4rem;
+  margin-bottom: 1.8rem;
+  font-family: var(--font-mono);
+  box-shadow: 0 0 34px rgba(0, 255, 65, 0.05), inset 0 0 40px rgba(0, 255, 65, 0.02);
+}
+.load-head {
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  border-bottom: 1px dashed var(--border);
+  padding-bottom: 0.7rem;
+  margin-bottom: 0.9rem;
+  letter-spacing: 0.5px;
+}
+.load-prompt { color: var(--green); }
+.load-row {
+  display: grid;
+  grid-template-columns: 210px 1fr 48px;
+  align-items: center;
+  gap: 1rem;
+  margin: 0.55rem 0;
+}
+.load-name { font-size: 0.74rem; color: var(--text); letter-spacing: 0.3px; }
+.load-track {
+  height: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.load-fill {
+  height: 100%;
+  width: 0;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #00a86b, var(--green), var(--cyan));
+  box-shadow: 0 0 12px rgba(0, 255, 65, 0.45);
+  transition: width 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.load-pct { font-size: 0.72rem; color: var(--green); text-align: right; }
+.load-foot { margin-top: 0.9rem; font-size: 0.68rem; color: var(--text-dim); opacity: 0.8; }
+
+/* ===== interactive terminal ===== */
+.terminal-layout {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 1.6rem;
+  align-items: stretch;
+}
+.terminal-window {
+  background: rgba(4, 10, 6, 0.94);
+  border: 1px solid rgba(0, 255, 65, 0.3);
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 0 40px rgba(0, 255, 65, 0.08), inset 0 0 60px rgba(0, 255, 65, 0.02);
+  cursor: text;
+  min-height: 360px;
+}
+.term-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.65rem 0.9rem;
+  background: rgba(0, 255, 65, 0.05);
+  border-bottom: 1px solid var(--border);
+}
+.term-dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+.term-dot.red { background: #ff5f57; }
+.term-dot.yellow { background: #febc2e; }
+.term-dot.green { background: #28c840; }
+.term-title {
+  margin-left: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-dim);
+  letter-spacing: 0.5px;
+}
+.term-body {
+  flex: 1;
+  padding: 1rem 1.1rem 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.75;
+  color: var(--text);
+  overflow-y: auto;
+  max-height: 340px;
+  min-height: 260px;
+  word-break: break-word;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 255, 65, 0.3) transparent;
+}
+.term-line { white-space: pre-wrap; }
+.term-dim { color: var(--text-dim); }
+.term-hl { color: var(--green); }
+.term-ok { color: var(--green); }
+.term-warn { color: var(--yellow); }
+.term-err { color: var(--red); }
+.term-info { color: var(--cyan); }
+.term-cmd-echo { color: #fff; }
+.term-link { color: var(--cyan); text-decoration: underline; }
+.term-input-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 1.1rem 0.9rem;
+  border-top: 1px solid rgba(0, 255, 65, 0.08);
+}
+.term-prompt {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--green);
+  white-space: nowrap;
+}
+#termInput {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  caret-color: var(--green);
+}
+#termInput::placeholder { color: rgba(255, 255, 255, 0.22); }
+.term-side { display: flex; flex-direction: column; gap: 1rem; }
+.meme-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem 1rem 0.9rem;
+  text-align: center;
+  transition: border-color 0.3s, transform 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.meme-card:hover { border-color: var(--green); transform: translateY(-3px); }
+.meme-label {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--green);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+  text-align: left;
+}
+.meme-svg { width: 100%; max-width: 240px; height: auto; display: block; margin: 0 auto; }
+.meme-caption {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  color: #fff;
+  margin-top: 0.4rem;
+  font-weight: 700;
+}
+.meme-caption span {
+  display: block;
+  font-size: 0.66rem;
+  font-weight: 400;
+  color: var(--text-dim);
+  margin-top: 0.25rem;
+}
+.term-tips {
+  background: rgba(5, 12, 8, 0.7);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+}
+.tip-title {
+  flex: 0 0 100%;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--text-dim);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 0.15rem;
+}
+.term-tips code {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--green);
+  border: 1px solid var(--border);
+  padding: 0.2rem 0.5rem;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.term-tips code:hover { background: rgba(0, 255, 65, 0.1); border-color: var(--green); }
+
 /* Collapse nav to hamburger before the 9 links get tight */
 @media (max-width: 1080px) {
   .nav-links { display: none; }
@@ -1038,10 +1278,27 @@ footer .ascii { color: var(--green); margin-bottom: 1rem; font-size: 0.6rem; lin
     border-bottom: 1px solid var(--border);
   }
   .nav-toggle { display: block; }
+  .hero-mascot { flex-basis: 260px; max-width: 260px; }
+  .terminal-layout { grid-template-columns: 1.3fr 1fr; gap: 1.2rem; }
 }
 
 /* Responsive */
+@media (max-width: 900px) {
+  .terminal-layout { grid-template-columns: 1fr; }
+}
 @media (max-width: 768px) {
+  .hero {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    padding-top: 6rem;
+  }
+  .hero-content { max-width: 100%; }
+  .hero-status, .hero-cta { justify-content: center; }
+  .hero-mascot { flex: 0 0 auto; width: 62%; max-width: 230px; margin-top: 1.5rem; }
+  .load-row { grid-template-columns: 130px 1fr 40px; gap: 0.6rem; }
+  .load-name { font-size: 0.66rem; }
+  .term-body { max-height: 280px; }
   .nav-links { display: none; }
   .nav-links.active {
     display: flex;
@@ -1090,6 +1347,7 @@ footer .ascii { color: var(--green); margin-bottom: 1rem; font-size: 0.6rem; lin
     <li><a href="#skills">Skills</a></li>
     <li><a href="#projects">Projects</a></li>
     <li><a href="#writeups">Writeups</a></li>
+    <li><a href="#terminal">Terminal</a></li>
     <li><a href="#bounty">Bug Bounty</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
@@ -1116,6 +1374,100 @@ footer .ascii { color: var(--green); margin-bottom: 1rem; font-size: 0.6rem; lin
       <a href="#cve">My first CVE</a>
       <a href="#projects" class="cta-secondary">View my work</a>
     </div>
+  </div>
+
+  <!-- z3r0-tan : original anime mascot (pure SVG, drawn for this site) -->
+  <div class="hero-mascot" aria-hidden="true" title="z3r0-tan, the site mascot">
+    <svg viewBox="0 0 300 330" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="mHalo" cx="50%" cy="45%" r="50%">
+          <stop offset="0%" stop-color="#00ff41" stop-opacity="0.20"/>
+          <stop offset="100%" stop-color="#00ff41" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="mHood" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#143f25"/>
+          <stop offset="100%" stop-color="#0a1f12"/>
+        </linearGradient>
+        <linearGradient id="mHair" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#232836"/>
+          <stop offset="100%" stop-color="#10121a"/>
+        </linearGradient>
+        <linearGradient id="mEye" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#00ffd0"/>
+          <stop offset="100%" stop-color="#00a86b"/>
+        </linearGradient>
+        <filter id="mGlow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="2.5" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+
+      <circle cx="150" cy="152" r="146" fill="url(#mHalo)"/>
+
+      <g font-family="monospace" font-size="9" fill="#00ff41" opacity="0.4">
+        <text x="14" y="38">01001</text>
+        <text x="240" y="54">10110</text>
+        <text x="250" y="262">0110</text>
+        <text x="10" y="272">1001</text>
+      </g>
+
+      <g filter="url(#mGlow)">
+        <path d="M46 106 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#00d4ff"/>
+        <path d="M254 130 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5z" fill="#00ff41"/>
+        <path d="M236 276 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#00d4ff"/>
+      </g>
+
+      <!-- cat ears on the hood -->
+      <path d="M90 96 L66 34 L124 70 Z" fill="url(#mHood)" stroke="#00ff41" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M210 96 L234 34 L176 70 Z" fill="url(#mHood)" stroke="#00ff41" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M94 86 L80 50 L112 72 Z" fill="#ff7aa8" opacity="0.85"/>
+      <path d="M206 86 L220 50 L188 72 Z" fill="#ff7aa8" opacity="0.85"/>
+
+      <!-- hood / body -->
+      <path d="M58 320 C58 262 92 236 150 236 C208 236 242 262 242 320 Z" fill="url(#mHood)" stroke="#00ff41" stroke-width="2.2"/>
+      <path d="M106 240 C120 258 180 258 194 240 C188 264 112 264 106 240 Z" fill="#0a1f12" stroke="#00cc33" stroke-width="1.5"/>
+      <line x1="126" y1="260" x2="124" y2="288" stroke="#00ff41" stroke-width="2.6" stroke-linecap="round"/>
+      <line x1="174" y1="260" x2="176" y2="288" stroke="#00ff41" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="124" cy="291" r="3.2" fill="#00ff41"/>
+      <circle cx="176" cy="291" r="3.2" fill="#00ff41"/>
+      <text x="150" y="314" text-anchor="middle" font-family="monospace" font-size="16" font-weight="bold" fill="#00ff41" filter="url(#mGlow)">&gt;_</text>
+
+      <!-- hair -->
+      <ellipse cx="150" cy="134" rx="86" ry="80" fill="url(#mHair)"/>
+      <!-- face -->
+      <ellipse cx="150" cy="152" rx="66" ry="62" fill="#ffe3cf"/>
+      <!-- bangs with a cyan hacker streak -->
+      <path d="M86 142 C88 100 114 83 150 83 C186 83 212 100 214 142 C206 122 192 112 178 116 L170 97 L158 114 L146 95 L134 114 L122 97 L114 116 C100 112 94 122 86 142 Z" fill="url(#mHair)"/>
+      <path d="M160 90 C170 98 174 106 175 114 L166 112 C166 104 163 96 156 89 Z" fill="#00d4ff" opacity="0.9"/>
+      <!-- side locks -->
+      <path d="M86 140 C77 166 80 192 95 210 C89 188 89 162 93 138 Z" fill="url(#mHair)"/>
+      <path d="M214 140 C223 166 220 192 205 210 C211 188 211 162 207 138 Z" fill="url(#mHair)"/>
+
+      <!-- eyes -->
+      <g>
+        <ellipse cx="122" cy="160" rx="14" ry="17.5" fill="#fff"/>
+        <ellipse cx="122" cy="161" rx="10.5" ry="14" fill="url(#mEye)"/>
+        <ellipse cx="122" cy="163" rx="5" ry="7.5" fill="#06231a"/>
+        <circle cx="117.5" cy="153" r="3.4" fill="#fff"/>
+        <circle cx="126" cy="167" r="1.8" fill="#fff" opacity="0.85"/>
+        <path d="M108 148 Q122 138 136 148" fill="none" stroke="#10121a" stroke-width="3.4" stroke-linecap="round"/>
+      </g>
+      <g>
+        <ellipse cx="178" cy="160" rx="14" ry="17.5" fill="#fff"/>
+        <ellipse cx="178" cy="161" rx="10.5" ry="14" fill="url(#mEye)"/>
+        <ellipse cx="178" cy="163" rx="5" ry="7.5" fill="#06231a"/>
+        <circle cx="173.5" cy="153" r="3.4" fill="#fff"/>
+        <circle cx="182" cy="167" r="1.8" fill="#fff" opacity="0.85"/>
+        <path d="M164 148 Q178 138 192 148" fill="none" stroke="#10121a" stroke-width="3.4" stroke-linecap="round"/>
+      </g>
+
+      <!-- blush -->
+      <ellipse cx="101" cy="185" rx="10" ry="5" fill="#ff8fb1" opacity="0.55"/>
+      <ellipse cx="199" cy="185" rx="10" ry="5" fill="#ff8fb1" opacity="0.55"/>
+
+      <!-- cat mouth :3 -->
+      <path d="M141 190 Q145.5 196 150 190 Q154.5 196 159 190" fill="none" stroke="#c0506a" stroke-width="2.4" stroke-linecap="round"/>
+    </svg>
   </div>
 </section>
 
@@ -1280,6 +1632,43 @@ footer .ascii { color: var(--green); margin-bottom: 1rem; font-size: 0.6rem; lin
     <div class="section-title">Skills &amp; Tools</div>
     <div class="section-line"></div>
   </div>
+
+  <!-- skill monitor : system-load style bars -->
+  <div class="skill-load reveal">
+    <div class="load-head"><span class="load-prompt">z3r0@frankie7techy</span>:~$ top &ndash;skills</div>
+    <div class="load-row">
+      <span class="load-name">web_app_security</span>
+      <div class="load-track"><div class="load-fill" data-w="96"></div></div>
+      <span class="load-pct">96%</span>
+    </div>
+    <div class="load-row">
+      <span class="load-name">browser_exploit_research</span>
+      <div class="load-track"><div class="load-fill" data-w="91"></div></div>
+      <span class="load-pct">91%</span>
+    </div>
+    <div class="load-row">
+      <span class="load-name">smart_contract_audits</span>
+      <div class="load-track"><div class="load-fill" data-w="89"></div></div>
+      <span class="load-pct">89%</span>
+    </div>
+    <div class="load-row">
+      <span class="load-name">recon_automation</span>
+      <div class="load-track"><div class="load-fill" data-w="94"></div></div>
+      <span class="load-pct">94%</span>
+    </div>
+    <div class="load-row">
+      <span class="load-name">ai_agent_security</span>
+      <div class="load-track"><div class="load-fill" data-w="88"></div></div>
+      <span class="load-pct">88%</span>
+    </div>
+    <div class="load-row">
+      <span class="load-name">security_tooling_python</span>
+      <div class="load-track"><div class="load-fill" data-w="93"></div></div>
+      <span class="load-pct">93%</span>
+    </div>
+    <div class="load-foot">// not a benchmark &mdash; a vibe check. the CVEs do the real talking.</div>
+  </div>
+
   <div class="skills-grid reveal">
     <div class="skill-category">
       <h3>// Offensive Security</h3>
@@ -1527,6 +1916,95 @@ footer .ascii { color: var(--green); margin-bottom: 1rem; font-size: 0.6rem; lin
     <div class="section-line"></div>
   </div>
   <div class="projects-grid reveal">
+    <div class="project-card project-card-new">
+      <div class="project-badge badge-new">Malware Defense</div>
+      <h3>Malware Scanner</h3>
+      <p>Local Python 3 CLI scanner that reads files as data and never executes or uploads them. Detects the EICAR test pattern and SHA-256 hashes from local signature files, refuses to follow symlinks, escapes terminal control characters in output, supports JSON mode, and ships with a full unit-test suite.</p>
+      <div class="project-tech">
+        <span>Python 3</span><span>SHA-256 Signatures</span><span>EICAR</span><span>CLI</span><span>unittest</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/Frankie7techy/malware-scanner" target="_blank">GitHub &rarr;</a>
+        <a href="https://github.com/Frankie7techy/malware-scanner#readme" target="_blank">Docs &rarr;</a>
+      </div>
+    </div>
+    <div class="project-card project-card-new">
+      <div class="project-badge badge-new">Browser Exploit Dev</div>
+      <h3>Chrome UAF Hunter</h3>
+      <p>AI-powered autonomous agent for discovering Use-After-Free vulnerabilities in Chromium. Five-layer pipeline: CVE analysis &rarr; static scanning &rarr; dynamic fuzzing &rarr; validation &rarr; exploit templates.</p>
+      <div class="project-tech">
+        <span>Chromium</span><span>UAF</span><span>Fuzzing</span><span>Agentic AI</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/Frankie7techy/chrome-uaf-hunter" target="_blank">GitHub &rarr;</a>
+      </div>
+    </div>
+    <div class="project-card project-card-new">
+      <div class="project-badge badge-new">AI Security</div>
+      <h3>Claude-BugHunter</h3>
+      <p>Claude Code skill bundle for bug hunting and external red-team work &mdash; 82 skills, 15 slash commands and 681 disclosed-report patterns across 24 core vulnerability classes, plus enterprise identity and infrastructure attack matrices.</p>
+      <div class="project-tech">
+        <span>Claude Code</span><span>Skills</span><span>Red Team</span><span>Methodology</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/Frankie7techy/Claude-BugHunter" target="_blank">GitHub &rarr;</a>
+      </div>
+    </div>
+    <div class="project-card project-card-new">
+      <div class="project-badge badge-new">Offense Tooling</div>
+      <h3>OSM Guide</h3>
+      <p>AI bug bounty agent for your terminal that hunts and proves IDOR, XSS, SSRF and SQLi with real evidence &mdash; not just findings, but reproduction proof.</p>
+      <div class="project-tech">
+        <span>CLI</span><span>AI Agent</span><span>IDOR</span><span>SQLi</span><span>SSRF</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/Frankie7techy/osm-guide" target="_blank">GitHub &rarr;</a>
+      </div>
+    </div>
+    <div class="project-card project-card-new">
+      <div class="project-badge badge-new">Hardware RE</div>
+      <h3>USB REA</h3>
+      <p>Reverse-engineer any USB gadget: capture vendor-app traffic, infer the protocol with evidence, and generate an open Python/libusb driver. CLI + MCP server.</p>
+      <div class="project-tech">
+        <span>USB</span><span>Protocol RE</span><span>libusb</span><span>MCP</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/Frankie7techy/usb-rea" target="_blank">GitHub &rarr;</a>
+      </div>
+    </div>
+    <div class="project-card project-card-new">
+      <div class="project-badge badge-new">CVE Research Lab</div>
+      <h3>PHP2Shell Lab</h3>
+      <p>Loopback-only local reproduction lab for PHP2Shell (CVE-2026-109618 / CVE-2026-109619): PHP 8.5.11 source-built mod_php target, chunked OOM trigger harness, findings and mitigations.</p>
+      <div class="project-tech">
+        <span>PHP 8.5</span><span>mod_php</span><span>Docker</span><span>CVE Lab</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/Frankie7techy/php2shell-lab" target="_blank">GitHub &rarr;</a>
+      </div>
+    </div>
+    <div class="project-card project-card-new">
+      <div class="project-badge badge-new">AI Pentesting</div>
+      <h3>ARTEX</h3>
+      <p>AI autonomous penetration testing system built on a multi-agent LLM architecture (Go + Next.js) &mdash; Baidu agent+ attack &amp; defense challenge champion.</p>
+      <div class="project-tech">
+        <span>Go</span><span>Next.js</span><span>Multi-Agent LLM</span><span>Pentest</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/Frankie7techy/ARTEX" target="_blank">GitHub &rarr;</a>
+      </div>
+    </div>
+    <div class="project-card project-card-new">
+      <div class="project-badge badge-new">AI Security</div>
+      <h3>0 &mdash; AI Security Harness</h3>
+      <p>Open-source AI security harness with a web interface for code analysis, pentesting, vulnerability research, reverse engineering, verification and fixing &mdash; plus CLI and MCP for agents.</p>
+      <div class="project-tech">
+        <span>AI</span><span>MCP</span><span>Pentest</span><span>Code Analysis</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/Frankie7techy/0" target="_blank">GitHub &rarr;</a>
+      </div>
+    </div>
     <div class="project-card">
       <div class="project-badge">Security Tool</div>
       <h3>SubHunt</h3>
@@ -1817,10 +2295,86 @@ footer .ascii { color: var(--green); margin-bottom: 1rem; font-size: 0.6rem; lin
   </div>
 </section>
 
+<!-- Interactive Terminal -->
+<section id="terminal">
+  <div class="reveal">
+    <div class="section-label">// 07. Try the shell</div>
+    <div class="section-title">Interactive Terminal</div>
+    <div class="section-line"></div>
+  </div>
+  <div class="terminal-layout reveal">
+    <div class="terminal-window" id="termWindow" onclick="document.getElementById('termInput').focus()">
+      <div class="term-bar">
+        <span class="term-dot red"></span><span class="term-dot yellow"></span><span class="term-dot green"></span>
+        <span class="term-title">z3r0@frankie7techy: ~ &mdash; bash</span>
+      </div>
+      <div class="term-body" id="termBody">
+        <div class="term-line term-dim">Last login: today on pts/0 &mdash; type <span class="term-hl">help</span> for commands</div>
+      </div>
+      <div class="term-input-row">
+        <span class="term-prompt">z3r0@frankie7techy:~$</span>
+        <input id="termInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal command input" placeholder="type a command...">
+      </div>
+    </div>
+
+    <div class="term-side">
+      <div class="meme-card">
+        <div class="meme-label">// current mood</div>
+        <svg viewBox="0 0 300 232" xmlns="http://www.w3.org/2000/svg" class="meme-svg" role="img" aria-label="Funny hacker cat in sunglasses behind a laptop">
+          <defs>
+            <linearGradient id="catFur" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffd58a"/>
+              <stop offset="100%" stop-color="#f0a93a"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="150" cy="120" rx="140" ry="110" fill="#00ff41" opacity="0.05"/>
+          <!-- hoodie body -->
+          <path d="M64 230 C64 180 96 154 150 154 C204 154 236 180 236 230 Z" fill="#0f3a22" stroke="#00ff41" stroke-width="2.2"/>
+          <!-- hood collar -->
+          <path d="M98 154 C118 172 182 172 202 154 C196 178 104 178 98 154 Z" fill="#082414" stroke="#00cc33" stroke-width="1.5"/>
+          <!-- ears -->
+          <path d="M92 82 L74 32 L122 58 Z" fill="url(#catFur)" stroke="#1a1a1a" stroke-width="2.6" stroke-linejoin="round"/>
+          <path d="M208 82 L226 32 L178 58 Z" fill="url(#catFur)" stroke="#1a1a1a" stroke-width="2.6" stroke-linejoin="round"/>
+          <path d="M96 72 L86 48 L112 62 Z" fill="#ff9fb6"/>
+          <path d="M204 72 L214 48 L188 62 Z" fill="#ff9fb6"/>
+          <!-- head -->
+          <ellipse cx="150" cy="102" rx="63" ry="55" fill="url(#catFur)" stroke="#1a1a1a" stroke-width="2.6"/>
+          <!-- tabby stripes -->
+          <path d="M138 52 L142 66 M150 49 L150 64 M162 52 L158 66" stroke="#c77b1e" stroke-width="4" stroke-linecap="round"/>
+          <!-- sunglasses -->
+          <path d="M94 94 L86 90 M206 94 L214 90" stroke="#333" stroke-width="4" stroke-linecap="round"/>
+          <rect x="94" y="86" width="45" height="27" rx="9" fill="#0b0b0b" stroke="#3a3a3a" stroke-width="2"/>
+          <rect x="161" y="86" width="45" height="27" rx="9" fill="#0b0b0b" stroke="#3a3a3a" stroke-width="2"/>
+          <path d="M139 96 Q150 90 161 96" stroke="#3a3a3a" stroke-width="4" fill="none"/>
+          <path d="M103 93 L121 93 M170 93 L188 93" stroke="#5df" stroke-width="3" opacity="0.5" stroke-linecap="round"/>
+          <!-- nose + smirk -->
+          <path d="M142 123 Q150 119 158 123 Q154 129 150 129 Q146 129 142 123 Z" fill="#ff8fa3"/>
+          <path d="M150 129 L150 135 M150 135 Q142 143 134 137 M150 135 Q158 143 166 137" stroke="#3a2a10" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+          <!-- whiskers -->
+          <path d="M84 118 L60 112 M84 128 L58 128 M216 118 L240 112 M216 128 L242 128" stroke="#3a2a10" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+          <!-- laptop lid with logo -->
+          <rect x="86" y="176" width="128" height="52" rx="7" fill="#0b120d" stroke="#00ff41" stroke-width="2.4"/>
+          <text x="150" y="209" text-anchor="middle" font-family="monospace" font-size="18" font-weight="bold" fill="#00ff41">&gt;_</text>
+          <!-- paws -->
+          <ellipse cx="78" cy="192" rx="13" ry="10" fill="url(#catFur)" stroke="#1a1a1a" stroke-width="2.4"/>
+          <ellipse cx="222" cy="192" rx="13" ry="10" fill="url(#catFur)" stroke="#1a1a1a" stroke-width="2.4"/>
+          <!-- sweat drop -->
+          <path d="M232 62 q7 11 0 15 q-7 -4 0 -15z" fill="#7ad7ff" opacity="0.9"/>
+        </svg>
+        <div class="meme-caption">"I'm in."<span>(he just opened the login page)</span></div>
+      </div>
+      <div class="term-tips">
+        <div class="tip-title">// hints</div>
+        <code>whoami</code> <code>cve</code> <code>research</code> <code>skills</code> <code>sudo</code> <code>cat flag.txt</code> <code>hack</code> <code>clear</code>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- Bug Bounty -->
 <section id="bounty">
   <div class="reveal">
-    <div class="section-label">// 07. How I help</div>
+    <div class="section-label">// 08. How I help</div>
     <div class="section-title">Bug Bounty &amp; Responsible Disclosure</div>
     <div class="section-line"></div>
   </div>
@@ -1895,7 +2449,7 @@ footer .ascii { color: var(--green); margin-bottom: 1rem; font-size: 0.6rem; lin
 <!-- Contact -->
 <section id="contact">
   <div class="reveal">
-    <div class="section-label">// 08. Reach out</div>
+    <div class="section-label">// 09. Reach out</div>
     <div class="section-title">Contact</div>
     <div class="section-line"></div>
   </div>
@@ -2129,7 +2683,7 @@ window.addEventListener('scroll', () => {
 // Scroll reveal
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-}, { threshold: 0.1 });
+}, { threshold: 0.02, rootMargin: '0px 0px -30px 0px' });
 document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
 // Count-up stats when visible
@@ -2151,6 +2705,226 @@ const statObserver = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0.4 });
 document.querySelectorAll('.stat-num[data-count]').forEach(el => statObserver.observe(el));
+
+// Skill monitor bars — fill when scrolled into view
+const loadObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.querySelectorAll('.load-fill').forEach((f, i) => {
+      setTimeout(() => { f.style.width = f.dataset.w + '%'; }, 120 + i * 110);
+    });
+    loadObserver.unobserve(e.target);
+  });
+}, { threshold: 0.25 });
+document.querySelectorAll('.skill-load').forEach(el => loadObserver.observe(el));
+
+// Interactive terminal
+(function () {
+  const body = document.getElementById('termBody');
+  const input = document.getElementById('termInput');
+  if (!body || !input) return;
+  const history = [];
+  let hIdx = -1;
+
+  function line(text, cls) {
+    const d = document.createElement('div');
+    d.className = 'term-line' + (cls ? ' ' + cls : '');
+    d.textContent = text;
+    body.appendChild(d);
+    body.scrollTop = body.scrollHeight;
+    return d;
+  }
+  function htmlLine(html, cls) {
+    const d = document.createElement('div');
+    d.className = 'term-line' + (cls ? ' ' + cls : '');
+    d.innerHTML = html;
+    body.appendChild(d);
+    body.scrollTop = body.scrollHeight;
+    return d;
+  }
+  function cmdEcho(cmd) {
+    const d = document.createElement('div');
+    d.className = 'term-line term-cmd-echo';
+    const p = document.createElement('span');
+    p.className = 'term-prompt';
+    p.textContent = 'z3r0@frankie7techy:~$ ';
+    d.appendChild(p);
+    d.appendChild(document.createTextNode(cmd));
+    body.appendChild(d);
+  }
+
+  const commands = {
+    help() {
+      line('available commands:', 'term-hl');
+      const rows = [
+        ['whoami', 'who is z3r0'],
+        ['cve', 'my first CVE — CVE-2026-126855'],
+        ['research', 'selected vulnerability research'],
+        ['projects', 'tools & labs I built'],
+        ['skills', 'what I break and what I build'],
+        ['bounty', 'bug bounty numbers'],
+        ['writeups', 'blog & writeups'],
+        ['contact', 'how to reach me'],
+        ['ls / cat <file>', 'poke around the filesystem'],
+        ['sudo / hack / coffee', '...try them'],
+        ['clear', 'clear the screen']
+      ];
+      rows.forEach(([c, d]) => {
+        const el = line('');
+        const s1 = document.createElement('span');
+        s1.className = 'term-hl';
+        s1.textContent = '  ' + c.padEnd(18);
+        const s2 = document.createElement('span');
+        s2.className = 'term-dim';
+        s2.textContent = d;
+        el.appendChild(s1);
+        el.appendChild(s2);
+      });
+    },
+    whoami() {
+      line('Frank Ngaruiya  (aka z3r0)', 'term-hl');
+      line('Security Researcher · Bug Bounty Hunter · Smart Contract Auditor', 'term-dim');
+      line('CVE-2026-126855 reporter — Google Chrome / Chromium, High', 'term-info');
+      line('Nairobi, Kenya · frankngaruiya7@gmail.com', 'term-dim');
+    },
+    cve() {
+      htmlLine('<span class="term-hl">CVE-2026-126855</span> <span class="term-warn">[HIGH · CVSS 6.8]</span>');
+      line('Missing authorization in ImageCapture in Google Chrome prior to 157.0.8103.78');
+      line('CWE-862 · crbug 579300424 · reported 2026-10-29 · fixed 2026-11-11', 'term-dim');
+      htmlLine('<span class="term-dim">links:</span> <a class="term-link" href="https://nvd.nist.gov/vuln/detail/CVE-2026-126855" target="_blank" rel="noopener">NVD</a> · <a class="term-link" href="https://www.cve.org/CVERecord?id=CVE-2026-126855" target="_blank" rel="noopener">CVE.org</a> · <a class="term-link" href="https://issues.chromium.org/issues/579300424" target="_blank" rel="noopener">crbug 579300424</a>');
+    },
+    research() {
+      line('15 field reports — highlights:', 'term-hl');
+      line('  • Discord Activity sandbox escape → desktop RCE chain');
+      line('  • Chromium Glic: restricted chrome:// tab read via pause/resume');
+      line('  • Kernel: authmd OTP bruteforce (CVSS 8.1)');
+      line('  • Chewy: public S3 bucket + source map disclosure');
+      line('  • Asterix: Cloudflare Access bypass');
+      line('  • DaVinciGraph: listingRate LP drain (audit)');
+      line('  ...all 15 are in the Research section above.', 'term-dim');
+    },
+    projects() {
+      line('tools & labs:', 'term-hl');
+      line('  • Malware Scanner    — local Python 3 CLI, SHA-256 signatures + EICAR');
+      line('  • Chrome UAF Hunter  — autonomous Chromium UAF discovery pipeline');
+      line('  • Claude-BugHunter   — 82 skills, 681 disclosed-report patterns');
+      line('  • OSM Guide          — AI bug bounty agent (IDOR / XSS / SSRF / SQLi)');
+      line('  • USB REA            — USB protocol RE → Python/libusb driver');
+      line('  • PHP2Shell Lab      — CVE-2026-109618/109619 repro lab');
+      line('  • ARTEX              — multi-agent LLM pentest system');
+      line('  • 0                  — open-source AI security harness');
+      line('  source: github.com/Frankie7techy', 'term-dim');
+    },
+    skills() {
+      line('web_app_security · browser_exploit_research · smart_contract_audits', 'term-hl');
+      line('recon_automation · ai_agent_security · security_tooling_python', 'term-hl');
+      line('...plus the top-style bars in the Skills section above.', 'term-dim');
+    },
+    bounty() {
+      line('30+ vulnerabilities · 1 CVE · 10+ programs · 15+ high/critical', 'term-hl');
+      line('Google VRP (Chromium) · MSRC · HackerOne · Bugcrowd · Intigriti · more', 'term-dim');
+    },
+    writeups() {
+      line('blog lives in /public — writeups are listed in the Writeups section below.', 'term-dim');
+      line('or straight to: frankie7techy.github.io/public/', 'term-info');
+    },
+    contact() {
+      line('email   : frankngaruiya7@gmail.com', 'term-hl');
+      line('github  : github.com/Frankie7techy', 'term-hl');
+      line('more links in the Contact section below ↓', 'term-dim');
+    },
+    ls() {
+      line('about.txt  cve.md  research/  projects/  writeups/  flag.txt  .secrets', 'term-info');
+    },
+    cat(args) {
+      const f = (args[0] || '').toLowerCase();
+      if (!f) { line('usage: cat <file>', 'term-warn'); return; }
+      if (f === 'flag.txt') line('flag{d1d_y0u_r34lly_3xp3ct_4_fl4g?}', 'term-ok');
+      else if (f === 'about.txt') line('Frank "z3r0" Ngaruiya — security researcher, bug bounty hunter & smart contract auditor. This site is his brain, dumped to HTML.');
+      else if (f === 'cve.md') commands.cve();
+      else if (f === '.secrets') line("cat: .secrets: Permission denied (and it's empty anyway)", 'term-warn');
+      else if (f === 'about.txt' || f === 'readme.md') line('type "help" for the full command list', 'term-dim');
+      else line('cat: ' + args[0] + ': No such file or directory', 'term-err');
+    },
+    sudo(args) {
+      const rest = args.join(' ').toLowerCase();
+      if (rest.indexOf('rm') !== -1) line('sudo: nice try. this portfolio is immutable.', 'term-warn');
+      else line('[sudo] password for z3r0: ********  →  z3r0 is already root. nice try though.', 'term-warn');
+    },
+    hack() {
+      line('[*] scanning 127.0.0.1... (your own browser)', 'term-dim');
+      line('[+] 1 target found: this portfolio', 'term-ok');
+      line('[*] exploiting... just kidding. responsible disclosure only', 'term-warn');
+    },
+    coffee() {
+      line([
+        '        ( (',
+        '         ) )',
+        '      ........',
+        '      |      |]',
+        '      \\      /',
+        "       `----'",
+        '  c0ffee not found — try energy drinks'
+      ].join('\n'), 'term-hl');
+    },
+    neofetch() {
+      line([
+        '   /\\        z3r0@frankie7techy',
+        '  /  \\       role   : security researcher',
+        ' /____\\      cve    : CVE-2026-126855',
+        ' |    |      weapon : curl, burp, python, patience',
+        ' |____|      uptime : always hunting'
+      ].join('\n'), 'term-hl');
+    },
+    matrix() {
+      line('wake up, neo... the matrix has you. (the green rain behind this terminal is real)', 'term-ok');
+    },
+    echo(args) { line(args.join(' ')); },
+    pwd() { line('/home/z3r0/portfolio', 'term-info'); },
+    date() { line(new Date().toString(), 'term-dim'); },
+    history() {
+      history.forEach((h, i) => line('  ' + (history.length - i) + '  ' + h, 'term-dim'));
+    },
+    exit() { line('there is no exit. scroll down instead.', 'term-warn'); },
+    quit() { line('there is no exit. scroll down instead.', 'term-warn'); },
+    rm() { line('rm: cannot remove anything here — read-only memories.', 'term-warn'); }
+  };
+
+  function run(raw) {
+    const cmd = raw.trim();
+    cmdEcho(cmd);
+    if (!cmd) return;
+    history.unshift(cmd);
+    hIdx = -1;
+    const parts = cmd.split(/\s+/);
+    const name = parts[0].toLowerCase();
+    if (name === 'clear') { body.innerHTML = ''; return; }
+    if (commands[name]) commands[name](parts.slice(1));
+    else line('zsh: command not found: ' + parts[0] + ' — type "help"', 'term-err');
+  }
+
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      const v = input.value;
+      input.value = '';
+      run(v);
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (hIdx < history.length - 1) { hIdx++; input.value = history[hIdx]; }
+    } else if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      if (hIdx > 0) { hIdx--; input.value = history[hIdx]; }
+      else { hIdx = -1; input.value = ''; }
+    } else if (e.key === 'l' && e.ctrlKey) {
+      e.preventDefault();
+      body.innerHTML = '';
+    }
+  });
+
+  document.querySelectorAll('.term-tips code').forEach(c => {
+    c.addEventListener('click', () => { run(c.textContent); input.focus(); });
+  });
+})();
 
 // Terminal boot sequence
 window.addEventListener('load', () => {
