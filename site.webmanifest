@@ -1,0 +1,13 @@
+{
+  "name": "Z3r0.sec — Frank Ngaruiya",
+  "short_name": "z3r0",
+  "description": "Security researcher credited with CVE-2026-126855 (Google Chrome ImageCapture, High). Bug bounty hunter, Chromium/Google VRP researcher and smart contract auditor.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#00ff41",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}
