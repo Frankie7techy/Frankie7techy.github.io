@@ -6,9 +6,9 @@ layout: none
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Frank Ngaruiya | Security Engineer, Bug Bounty Hunter & Smart Contract Auditor</title>
-<meta name="description" content="Security Engineer, Bug Bounty Hunter, and Smart Contract Auditor based in Kenya. Specializing in web application security, Move/Aptos blockchain audits, vulnerability research, and offensive security.">
-<meta name="keywords" content="Frank Ngaruiya, security engineer, bug bounty, penetration testing, CTF, smart contract auditor, Move, Aptos, blockchain security, Kenya, Z3r0.sec, Frankie7techy">
+<title>Frank Ngaruiya | Security Researcher &middot; CVE-2026-126855 &middot; Bug Bounty & Smart Contract Auditor</title>
+<meta name="description" content="Security researcher credited with CVE-2026-126855 (Google Chrome ImageCapture, High). Bug bounty hunter, Chromium/Google VRP researcher, Discord sandbox escape, and smart contract auditor based in Kenya.">
+<meta name="keywords" content="Frank Ngaruiya, CVE-2026-126855, security researcher, CVE, Google VRP, Chromium, bug bounty, penetration testing, CTF, smart contract auditor, Move, Aptos, blockchain security, Kenya, Z3r0.sec, Frankie7techy, z3r0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -129,19 +129,23 @@ nav.scrolled { padding: 0.6rem 2rem; background: rgba(10,10,10,0.95); }
   font-size: 1.1rem;
   color: var(--green);
   text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-right: 1rem;
 }
 .nav-logo span { color: var(--text-dim); }
 
-.nav-links { display: flex; gap: 1.8rem; list-style: none; }
+.nav-links { display: flex; gap: 1.05rem; list-style: none; flex-wrap: nowrap; }
 .nav-links a {
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: 0.68rem;
   color: var(--text-dim);
   text-decoration: none;
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 0.5px;
   transition: color 0.3s;
   position: relative;
+  white-space: nowrap;
 }
 .nav-links a::before { content: '>'; margin-right: 4px; color: var(--green); opacity: 0; transition: opacity 0.3s; }
 .nav-links a:hover { color: var(--green); }
@@ -646,6 +650,396 @@ footer .ascii { color: var(--green); margin-bottom: 1rem; font-size: 0.6rem; lin
   transform: translateY(0);
 }
 
+/* ============ Hero CVE chip ============ */
+.hero-cve-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--green);
+  border: 1px solid rgba(0, 255, 65, 0.35);
+  background: rgba(0, 255, 65, 0.06);
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  margin-top: 1.4rem;
+  letter-spacing: 0.5px;
+  box-shadow: 0 0 24px rgba(0, 255, 65, 0.12), inset 0 0 12px rgba(0, 255, 65, 0.05);
+  opacity: 0;
+  animation: fadeInUp 0.8s 1.55s forwards, chipPulse 3s ease-in-out 2.4s infinite;
+}
+@keyframes chipPulse {
+  0%, 100% { box-shadow: 0 0 24px rgba(0,255,65,0.12), inset 0 0 12px rgba(0,255,65,0.05); border-color: rgba(0,255,65,0.35); }
+  50% { box-shadow: 0 0 38px rgba(0,255,65,0.28), inset 0 0 16px rgba(0,255,65,0.1); border-color: rgba(0,255,65,0.7); }
+}
+.chip-pulse {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 10px var(--green);
+  animation: dotBeat 1.6s ease-in-out infinite;
+}
+@keyframes dotBeat {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.8); }
+}
+.hero-cta .cta-secondary {
+  background: transparent;
+  color: var(--text-dim);
+  border: 1px solid var(--border);
+  margin-left: 0.8rem;
+}
+.hero-cta .cta-secondary:hover {
+  color: var(--green);
+  border-color: var(--green);
+  box-shadow: none;
+}
+
+/* ============ CVE Showcase ============ */
+#cve { padding: 7rem 2rem; max-width: 1200px; margin: 0 auto; position: relative; }
+.cve-showcase {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 2rem;
+  margin-top: 3rem;
+  align-items: start;
+}
+.cve-card {
+  position: relative;
+  background: var(--bg-card);
+  border: 1px solid rgba(0, 255, 65, 0.25);
+  padding: 2.5rem;
+  overflow: hidden;
+  backdrop-filter: blur(6px);
+}
+.cve-card:hover { border-color: rgba(0,255,65,0.5); }
+.cve-card-glow {
+  position: absolute;
+  top: -60%; left: -20%;
+  width: 60%; height: 220%;
+  background: radial-gradient(ellipse, rgba(0,255,65,0.09), transparent 65%);
+  transform: rotate(18deg);
+  animation: glowSweep 7s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+@keyframes glowSweep {
+  0% { left: -30%; }
+  100% { left: 120%; }
+}
+.cve-card > *:not(.cve-card-glow) { position: relative; z-index: 1; }
+.cve-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.2rem;
+}
+.cve-id {
+  font-family: var(--font-mono);
+  font-size: clamp(1.15rem, 3.2vw, 2.1rem);
+  font-weight: 700;
+  background: linear-gradient(90deg, var(--green), var(--cyan), var(--green));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: cveShine 4s linear infinite;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.8rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.cve-id .copy-hint { white-space: nowrap; }
+.cve-id:hover { text-shadow: 0 0 30px rgba(0,255,65,0.4); }
+@keyframes cveShine {
+  to { background-position: 200% center; }
+}
+.copy-hint {
+  font-size: 0.6rem;
+  color: var(--text-dim);
+  -webkit-text-fill-color: var(--text-dim);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.cve-id:hover .copy-hint { opacity: 1; }
+.cve-sev {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  padding: 0.45rem 1.1rem;
+  border-radius: 4px;
+}
+.sev-high {
+  color: #ff5566;
+  border: 1px solid rgba(255, 0, 64, 0.5);
+  background: rgba(255, 0, 64, 0.08);
+  text-shadow: 0 0 12px rgba(255, 0, 64, 0.5);
+  animation: sevBlink 2.2s ease-in-out infinite;
+}
+@keyframes sevBlink {
+  0%, 100% { box-shadow: 0 0 8px rgba(255,0,64,0.15); }
+  50% { box-shadow: 0 0 22px rgba(255,0,64,0.45); }
+}
+.sev-crit {
+  color: #ff2244;
+  border: 1px solid rgba(255, 0, 64, 0.65);
+  background: rgba(255, 0, 64, 0.1);
+  text-shadow: 0 0 12px rgba(255, 0, 64, 0.6);
+}
+.sev-med {
+  color: var(--yellow);
+  border: 1px solid rgba(255, 215, 0, 0.4);
+  background: rgba(255, 215, 0, 0.06);
+}
+.sev-cyan {
+  color: var(--cyan);
+  border: 1px solid rgba(0, 212, 255, 0.4);
+  background: rgba(0, 212, 255, 0.06);
+}
+.cve-title {
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  color: #fff;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+.cve-desc {
+  font-size: 0.9rem;
+  color: var(--text-dim);
+  line-height: 1.8;
+  margin-bottom: 1.8rem;
+}
+.cve-desc strong { color: var(--text); }
+.cve-desc code {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--cyan);
+  background: rgba(0, 212, 255, 0.07);
+  padding: 0.15rem 0.45rem;
+  border: 1px solid rgba(0, 212, 255, 0.2);
+}
+.cve-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.6rem;
+  margin-bottom: 1.8rem;
+}
+.cve-meta {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  background: rgba(0, 0, 0, 0.35);
+  padding: 0.7rem 0.9rem;
+}
+.meta-k {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--text-dim);
+  margin-bottom: 0.25rem;
+}
+.meta-v {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--green);
+}
+.cve-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.cve-links a {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--cyan);
+  text-decoration: none;
+  border: 1px solid rgba(0, 212, 255, 0.3);
+  padding: 0.45rem 0.9rem;
+  transition: all 0.25s;
+}
+.cve-links a:hover {
+  background: rgba(0, 212, 255, 0.12);
+  box-shadow: 0 0 16px rgba(0, 212, 255, 0.25);
+  transform: translateY(-2px);
+}
+
+/* ============ CVE Timeline ============ */
+.cve-timeline {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 2rem 1.8rem;
+  position: relative;
+}
+.cve-timeline h3 {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--yellow);
+  margin-bottom: 1.6rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.cve-timeline .tl-item {
+  position: relative;
+  padding: 0 0 1.6rem 1.8rem;
+  border-left: 1px solid rgba(0, 255, 65, 0.25);
+}
+.cve-timeline .tl-item:last-child { padding-bottom: 0; border-left-color: transparent; }
+.tl-dot {
+  position: absolute;
+  left: -5.5px; top: 4px;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--green);
+  box-shadow: 0 0 10px rgba(0, 255, 65, 0.5);
+  animation: dotBeat 2s ease-in-out infinite;
+}
+.tl-date {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 2px;
+  color: var(--green);
+  margin-bottom: 0.3rem;
+}
+.tl-text {
+  font-size: 0.82rem;
+  color: var(--text-dim);
+  line-height: 1.65;
+}
+.tl-text strong { color: #ff5566; }
+
+/* ============ Research Grid ============ */
+.research-intro {
+  max-width: 720px;
+  color: var(--text-dim);
+  font-size: 0.92rem;
+  margin-top: 1.5rem;
+}
+.research-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 1.4rem;
+  margin-top: 2.5rem;
+}
+.research-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 1.6rem;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+}
+.research-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--green), transparent);
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.research-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(0, 255, 65, 0.4);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5), 0 0 24px rgba(0, 255, 65, 0.08);
+}
+.research-card:hover::before { opacity: 1; }
+.rc-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+}
+.rc-sev {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  padding: 0.3rem 0.7rem;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+.rc-target {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-dim);
+  text-align: right;
+}
+.research-card h3 {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  color: #fff;
+  line-height: 1.5;
+  margin-bottom: 0.8rem;
+  font-weight: 600;
+}
+.research-card p {
+  font-size: 0.82rem;
+  color: var(--text-dim);
+  line-height: 1.7;
+  flex: 1;
+}
+.research-card p code {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--cyan);
+  background: rgba(0, 212, 255, 0.07);
+  padding: 0.1rem 0.35rem;
+  border: 1px solid rgba(0, 212, 255, 0.15);
+}
+.research-card p em { color: var(--text); font-style: italic; }
+.rc-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 1.1rem;
+}
+.rc-tags span {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.5px;
+  color: var(--text-dim);
+  border: 1px solid var(--border);
+  padding: 0.25rem 0.6rem;
+  background: rgba(0, 0, 0, 0.3);
+  transition: color 0.25s, border-color 0.25s;
+}
+.research-card:hover .rc-tags span { border-color: rgba(0, 255, 65, 0.25); color: var(--green); }
+
+/* CVE stat card highlight */
+.stat-cve { border-color: rgba(0, 255, 65, 0.4) !important; }
+.stat-cve .stat-num { color: var(--green); text-shadow: 0 0 20px rgba(0,255,65,0.5); }
+
+/* dim hof items */
+.hof-item.dim { color: var(--text-dim); font-size: 0.85rem; }
+
+/* Collapse nav to hamburger before the 9 links get tight */
+@media (max-width: 1080px) {
+  .nav-links { display: none; }
+  .nav-links.active {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%; left: 0; right: 0;
+    background: rgba(10,10,10,0.98);
+    padding: 1.5rem 2rem;
+    gap: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-toggle { display: block; }
+}
+
 /* Responsive */
 @media (max-width: 768px) {
   .nav-links { display: none; }
@@ -665,6 +1059,13 @@ footer .ascii { color: var(--green); margin-bottom: 1rem; font-size: 0.6rem; lin
   .bounty-stats { grid-template-columns: 1fr 1fr; }
   .hof-grid { grid-template-columns: 1fr; }
   .writeup-item { flex-direction: column; gap: 0.8rem; align-items: flex-start; }
+  .cve-showcase { grid-template-columns: 1fr; }
+  .cve-card { padding: 1.6rem; }
+  .research-grid { grid-template-columns: 1fr; }
+  .cve-meta-grid { grid-template-columns: 1fr; }
+  .hero-cve-chip { font-size: 0.62rem; padding: 0.45rem 0.8rem; }
+  .copy-hint { display: none; }
+  .cve-id { font-size: 1.25rem; }
 }
 </style>
 </head>
@@ -684,6 +1085,8 @@ footer .ascii { color: var(--green); margin-bottom: 1rem; font-size: 0.6rem; lin
   </button>
   <ul class="nav-links">
     <li><a href="#about">About</a></li>
+    <li><a href="#cve">CVE</a></li>
+    <li><a href="#research">Research</a></li>
     <li><a href="#skills">Skills</a></li>
     <li><a href="#projects">Projects</a></li>
     <li><a href="#writeups">Writeups</a></li>
@@ -705,8 +1108,106 @@ footer .ascii { color: var(--green); margin-bottom: 1rem; font-size: 0.6rem; lin
       <span>Kenya, KE</span>
       <span>frankie7techy</span>
     </div>
+    <div class="hero-cve-chip" title="First CVE — Google Chrome ImageCapture, fixed in 157.0.8103.78">
+      <span class="chip-pulse"></span>
+      CVE-2026-126855 &middot; Google Chrome &middot; Chromium High
+    </div>
     <div class="hero-cta">
-      <a href="#projects">View my work</a>
+      <a href="#cve">My first CVE</a>
+      <a href="#projects" class="cta-secondary">View my work</a>
+    </div>
+  </div>
+</section>
+
+<!-- CVE Hall of Fame -->
+<section id="cve">
+  <div class="reveal">
+    <div class="section-label">// 01. First blood</div>
+    <div class="section-title">CVE Hall of Fame</div>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="cve-showcase reveal">
+    <div class="cve-card">
+      <div class="cve-card-glow"></div>
+      <div class="cve-card-top">
+        <div class="cve-id" title="Copy CVE ID" onclick="navigator.clipboard && navigator.clipboard.writeText('CVE-2026-126855')">CVE-2026-126855<span class="copy-hint">click to copy</span></div>
+        <div class="cve-sev sev-high">HIGH</div>
+      </div>
+      <h3 class="cve-title">Missing authorization in ImageCapture &mdash; Google Chrome</h3>
+      <p class="cve-desc">
+        A compromised renderer process could resolve another web origin's live camera session by device id and
+        <strong>capture photos from it, read its full camera state and change its settings</strong> &mdash; bypassing
+        web origin policy with no camera permission ever granted to the attacker's origin.
+        Root cause: <code>MediaStreamManager::VideoDeviceIdToSessionId()</code> performed a process-global lookup with
+        no owner check (<strong>CWE-862</strong>), reached via the <code>media.mojom.ImageCapture</code> Mojo interface.
+      </p>
+      <div class="cve-meta-grid">
+        <div class="cve-meta">
+          <span class="meta-k">Product</span>
+          <span class="meta-v">Google Chrome &lt; 157.0.8103.78</span>
+        </div>
+        <div class="cve-meta">
+          <span class="meta-k">Also shipped in</span>
+          <span class="meta-v">Microsoft Edge 158.0.4370.33</span>
+        </div>
+        <div class="cve-meta">
+          <span class="meta-k">Weakness</span>
+          <span class="meta-v">CWE-862 Missing Authorization</span>
+        </div>
+        <div class="cve-meta">
+          <span class="meta-k">Chromium bug</span>
+          <span class="meta-v">crbug 579300424 &middot; P1 / S1</span>
+        </div>
+        <div class="cve-meta">
+          <span class="meta-k">CVSS 3.1</span>
+          <span class="meta-v">6.8 &middot; AV:N/AC:H/PR:N/UI:R</span>
+        </div>
+        <div class="cve-meta">
+          <span class="meta-k">Credit</span>
+          <span class="meta-v">z3r0 &mdash; frankngaruiya7@gmail.com</span>
+        </div>
+      </div>
+      <div class="cve-links">
+        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-126855" target="_blank">NVD &rarr;</a>
+        <a href="https://www.cve.org/CVERecord?id=CVE-2026-126855" target="_blank">CVE.org &rarr;</a>
+        <a href="https://github.com/advisories/GHSA-VPGR-5R3C-2CFF" target="_blank">GHSA-vpgr-5r3c-2cff &rarr;</a>
+        <a href="https://issues.chromium.org/issues/579300424" target="_blank">crbug 579300424 &rarr;</a>
+        <a href="https://chromereleases.googleblog.com/2026/11/stable-channel-update-for-desktop_01744469280.html" target="_blank">Chrome Release &rarr;</a>
+        <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-126855" target="_blank">MSRC &rarr;</a>
+      </div>
+    </div>
+
+    <div class="cve-timeline">
+      <h3>// disclosure timeline</h3>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-body">
+          <div class="tl-date">OCT 29, 2026</div>
+          <div class="tl-text">Reported to Google &mdash; full source audit + 8/8 reproducible PoC harness with negative controls, submitted per Chromium's security-for-agents report format.</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-body">
+          <div class="tl-date">TRIAGE</div>
+          <div class="tl-text">Accepted &mdash; P1 / S1, assigned to Blink&gt;ImageCapture, found in milestones 146 + 156.</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-body">
+          <div class="tl-date">NOV 11, 2026</div>
+          <div class="tl-text">Fixed in Chrome 157.0.8103.78 &mdash; Stable Channel Update for Desktop. CVE-2026-126855 published, Chromium security severity: <strong>High</strong>.</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-body">
+          <div class="tl-date">NOV 21, 2026</div>
+          <div class="tl-text">Patch lands in Microsoft Edge 158.0.4370.33 via MSRC Security Update Guide. Advisory tracked by NVD, GitHub Advisory DB, Rapid7, Tenable, Debian, SUSE &amp; FreeBSD.</div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -714,7 +1215,7 @@ footer .ascii { color: var(--green); margin-bottom: 1rem; font-size: 0.6rem; lin
 <!-- About -->
 <section id="about">
   <div class="reveal">
-    <div class="section-label">// 01. Who am I</div>
+    <div class="section-label">// 02. Who am I</div>
     <div class="section-title">About Me</div>
     <div class="section-line"></div>
   </div>
@@ -722,7 +1223,13 @@ footer .ascii { color: var(--green); margin-bottom: 1rem; font-size: 0.6rem; lin
     <div class="about-text">
       <p>
         I'm Frank Ngaruiya, a security engineer, bug bounty hunter, and smart contract auditor based in Kenya.
-        I break web applications and Move/Aptos smart contracts for a living and build tools that help others do the same.
+        I break web applications, browsers, and Move/Aptos smart contracts for a living and build tools that help others do the same.
+      </p>
+      <p>
+        Recent highlights: credited for <strong><a href="#cve" style="color: var(--cyan);">CVE-2026-126855</a></strong> &mdash; a missing-authorization
+        flaw in Google Chrome's ImageCapture (Chromium severity: High) &mdash; a Discord Desktop Activity sandbox escape to
+        native code execution, and a Cloudflare Access bypass on a Keycloak admin console. Recurring Google VRP / Chromium
+        source audits, MSRC identity research, and smart-contract audit competitions (1inch, IntMax).
       </p>
       <p>
         On the blockchain side I review Aptos/Move payment infrastructure &mdash; escrow, streaming,
@@ -747,19 +1254,19 @@ footer .ascii { color: var(--green); margin-bottom: 1rem; font-size: 0.6rem; lin
     </div>
     <div class="stats-grid">
       <div class="stat-card">
-        <div class="stat-num">15+</div>
+        <div class="stat-num" data-count="30" data-suffix="+">30+</div>
         <div class="stat-label">Vulns Reported</div>
       </div>
-      <div class="stat-card">
-        <div class="stat-num">3</div>
-        <div class="stat-label">Tools Built</div>
+      <div class="stat-card stat-cve">
+        <div class="stat-num" data-count="1" data-suffix="">1</div>
+        <div class="stat-label">CVE &mdash; Chromium High</div>
       </div>
       <div class="stat-card">
-        <div class="stat-num">8</div>
-        <div class="stat-label">CTF Challenges Solved</div>
+        <div class="stat-num" data-count="10" data-suffix="+">10+</div>
+        <div class="stat-label">Programs &amp; Platforms</div>
       </div>
       <div class="stat-card">
-        <div class="stat-num">50+</div>
+        <div class="stat-num" data-count="50" data-suffix="+">50+</div>
         <div class="stat-label">PortSwigger Labs</div>
       </div>
     </div>
@@ -769,7 +1276,7 @@ footer .ascii { color: var(--green); margin-bottom: 1rem; font-size: 0.6rem; lin
 <!-- Skills -->
 <section id="skills">
   <div class="reveal">
-    <div class="section-label">// 02. What I know</div>
+    <div class="section-label">// 03. What I know</div>
     <div class="section-title">Skills &amp; Tools</div>
     <div class="section-line"></div>
   </div>
@@ -845,10 +1352,177 @@ footer .ascii { color: var(--green); margin-bottom: 1rem; font-size: 0.6rem; lin
   </div>
 </section>
 
+<!-- Vulnerability Research -->
+<section id="research">
+  <div class="reveal">
+    <div class="section-label">// 04. Field reports</div>
+    <div class="section-title">Vulnerability Research</div>
+    <div class="section-line"></div>
+  </div>
+  <p class="research-intro reveal">
+    Selected findings from bug bounty hunts and vulnerability research. Every report shipped with a reproduction
+    harness, evidence, negative controls, and remediation guidance.
+  </p>
+
+  <div class="research-grid reveal">
+
+    <div class="research-card">
+      <div class="rc-top">
+        <span class="rc-sev sev-crit">CRITICAL</span>
+        <span class="rc-target">Discord Desktop</span>
+      </div>
+      <h3>Activity Sandbox Escape &rarr; Native RCE</h3>
+      <p>End-to-end escape chain: V8 type confusion in the Activity renderer &rarr; Electron IPC forgery &rarr; settings persistence &amp; app relaunch &rarr; <code>CreateProcessW</code> arbitrary process execution outside the Chromium sandbox. Proven with a benign calc.exe payload on a signed stock client.</p>
+      <div class="rc-tags"><span>V8</span><span>Electron</span><span>Sandbox Escape</span><span>RCE</span></div>
+    </div>
+
+    <div class="research-card">
+      <div class="rc-top">
+        <span class="rc-sev sev-high">HIGH</span>
+        <span class="rc-target">Chromium &middot; Glic</span>
+      </div>
+      <h3>Actor Pause/Resume Reads Privileged chrome:// Tabs</h3>
+      <p>Missed sibling of Chromium's May 2026 fix (b:516651926): a compromised Glic client renderer could pair <code>PauseActorTask</code> + <code>ResumeActorTask</code> to exfiltrate viewport screenshots and full page text of <code>chrome://password-manager</code>, settings, history &mdash; any same-profile tab. Shipped with a proposed fix patch.</p>
+      <div class="rc-tags"><span>Mojo / IPC</span><span>Incomplete Fix</span><span>Data Disclosure</span></div>
+    </div>
+
+    <div class="research-card">
+      <div class="rc-top">
+        <span class="rc-sev sev-high">HIGH 8.1</span>
+        <span class="rc-target">Kernel (onkernel.com)</span>
+      </div>
+      <h3>Unauthenticated OTP Brute Force &rarr; Account Takeover</h3>
+      <p>Agent signup endpoint issued 6-digit OTPs with no attempt limit, lockout, or rate limiting &mdash; 100+ wrong guesses on a live token, 10 parallel guesses in 1.12s. Full 10^6 keyspace feasible in ~7.5 min &rarr; API key for the victim's org (CWE-307). Validated against a disposable mailbox only.</p>
+      <div class="rc-tags"><span>CWE-307</span><span>Auth Bypass</span><span>ATO</span></div>
+    </div>
+
+    <div class="research-card">
+      <div class="rc-top">
+        <span class="rc-sev sev-high">HIGH</span>
+        <span class="rc-target">Chewy &middot; Inspectiv</span>
+      </div>
+      <h3>Publicly Listable Production S3 Bucket + Full Source Disclosure</h3>
+      <p>Production bucket behind <code>cwav-video-prd.chewy.com</code> returned an unauthenticated ListBucketResult (34 objects) and served a 3.2&nbsp;MB source map exposing the complete unminified TypeScript/TSX source (403 files) of the Connect-with-a-Vet video plugin, plus internal/staging hostnames.</p>
+      <div class="rc-tags"><span>S3 Misconfig</span><span>Source Map Leak</span><span>Cloud</span></div>
+    </div>
+
+    <div class="research-card">
+      <div class="rc-top">
+        <span class="rc-sev sev-med">MEDIUM</span>
+        <span class="rc-target">Asterix</span>
+      </div>
+      <h3>Cloudflare Access Bypass on Keycloak Admin Console</h3>
+      <p>The SSO/MFA gate protecting the operator admin surface was bypassed via a canonical hostname/path: <code>auth.</code> served the Keycloak Administration Console directly (HTTP 200) while <code>auth-admin.</code> enforced Access. Admin console + REST API internet-reachable under Keycloak auth only. Confirmed dynamically.</p>
+      <div class="rc-tags"><span>Access Control</span><span>SSO Bypass</span><span>Keycloak</span></div>
+    </div>
+
+    <div class="research-card">
+      <div class="rc-top">
+        <span class="rc-sev sev-high">HIGH</span>
+        <span class="rc-target">DaVinciGraph</span>
+      </div>
+      <h3>Launchpad <em>listingRate</em> Unconstrained &rarr; Locked-LP Drain</h3>
+      <p>Rate Launch allowed <code>listingRate &lt; saleRate</code>, making the DEX listing price ~1,000,000&times; the sale price. Demonstrated live on testnet: bought at sale price, finalized, then drained the locked LP's currency side 36 seconds after finalization &mdash; defeating the entire economic purpose of LP locking.</p>
+      <div class="rc-tags"><span>Web3</span><span>DeFi Economics</span><span>Live PoC</span></div>
+    </div>
+
+    <div class="research-card">
+      <div class="rc-top">
+        <span class="rc-sev sev-high">HIGH</span>
+        <span class="rc-target">Nubank</span>
+      </div>
+      <h3>DatoCMS CMA Token Exposure + XMLRPC Pingback SSRF</h3>
+      <p>Full-content management API token exposure on public properties, plus WordPress xmlrpc pingback abused for server-side request forgery &mdash; internal network probing from the origin.</p>
+      <div class="rc-tags"><span>Token Exposure</span><span>SSRF</span><span>CMS</span></div>
+    </div>
+
+    <div class="research-card">
+      <div class="rc-top">
+        <span class="rc-sev sev-med">MEDIUM</span>
+        <span class="rc-target">bnesim</span>
+      </div>
+      <h3>Account Security Suite &mdash; 4 Findings</h3>
+      <p>Email change without verification to either address, email-verification bypass enabling forced registration, CORS configuration reflecting arbitrary origins with credentials, and username enumeration via password-recovery responses.</p>
+      <div class="rc-tags"><span>Account Takeover</span><span>CORS</span><span>Enumeration</span></div>
+    </div>
+
+    <div class="research-card">
+      <div class="rc-top">
+        <span class="rc-sev sev-high">HIGH</span>
+        <span class="rc-target">ISPmanager</span>
+      </div>
+      <h3>Hostname XSS + Missing Authorization</h3>
+      <p>Branding panel hostname reflected unsanitized into the admin UI (stored XSS on operator surfaces), userrights group endpoints missing authorization checks, and CORS credential reflection across the panel API.</p>
+      <div class="rc-tags"><span>XSS</span><span>Access Control</span><span>Panel</span></div>
+    </div>
+
+    <div class="research-card">
+      <div class="rc-top">
+        <span class="rc-sev sev-med">MEDIUM</span>
+        <span class="rc-target">PineLabs &middot; YesWeHack</span>
+      </div>
+      <h3>IDOR on Order Data Endpoint</h3>
+      <p>Insecure direct object reference on the order-details API &mdash; sequential identifiers returned other customers' order records without an ownership check. Reported with captured request/response pairs.</p>
+      <div class="rc-tags"><span>IDOR</span><span>API</span><span>Fintech</span></div>
+    </div>
+
+    <div class="research-card">
+      <div class="rc-top">
+        <span class="rc-sev sev-med">MEDIUM</span>
+        <span class="rc-target">Superdrug</span>
+      </div>
+      <h3>OCC Internal Fields + Mobile Source Disclosure</h3>
+      <p>Oracle Commerce Cloud endpoints exposing internal-only fields when requested with crafted payloads, and the mobile application shipping recoverable application source.</p>
+      <div class="rc-tags"><span>API Abuse</span><span>Mobile</span><span>Retail</span></div>
+    </div>
+
+    <div class="research-card">
+      <div class="rc-top">
+        <span class="rc-sev sev-high">HIGH</span>
+        <span class="rc-target">js-jobs &middot; Patchstack</span>
+      </div>
+      <h3>WordPress Plugin: Unauthenticated Arbitrary SQL Execution</h3>
+      <p>The Address Data importer fed user-controlled SQL directly to <code>loadaddressdata()</code>, with the required nonce disclosed on a public page &mdash; unauthenticated arbitrary SQL execution. Full PoC package: SQL payload, HTTP transcript, one-command reproduce script.</p>
+      <div class="rc-tags"><span>WordPress</span><span>SQLi</span><span>Plugin Supply Chain</span></div>
+    </div>
+
+    <div class="research-card">
+      <div class="rc-top">
+        <span class="rc-sev sev-cyan">RESEARCH</span>
+        <span class="rc-target">MSRC</span>
+      </div>
+      <h3>Microsoft Identity &mdash; OIDC ROPC Research Program</h3>
+      <p>Systematic source-and-behavior audit of OIDC consumers (security defaults, ROPC flows, token handling) with baseline captures, candidate tracking, and a full test matrix &mdash; ongoing.</p>
+      <div class="rc-tags"><span>OIDC</span><span>OAuth</span><span>Ongoing</span></div>
+    </div>
+
+    <div class="research-card">
+      <div class="rc-top">
+        <span class="rc-sev sev-cyan">AUDIT</span>
+        <span class="rc-target">1inch &middot; IntMax &middot; Code4rena-style</span>
+      </div>
+      <h3>Smart Contract Audit Competitions</h3>
+      <p>Deep audit work across 1inch protocol suites (Aggregation V2&ndash;V6, Limit Order V2&ndash;V4, Fusion, Cross-chain, Liquidity, Vesting) and IntMax V3 (plonky2 + ZKP circuits) &mdash; findings dockets, foundry-based PoCs, and severity-rated reports.</p>
+      <div class="rc-tags"><span>Solidity</span><span>ZK Circuits</span><span>Foundry</span></div>
+    </div>
+
+    <div class="research-card">
+      <div class="rc-top">
+        <span class="rc-sev sev-cyan">METHOD</span>
+        <span class="rc-target">Chromium Source Audits</span>
+      </div>
+      <h3>Systematic Browser Attack-Surface Audits</h3>
+      <p>Repeatable methodology: every renderer-reachable browser-process Mojo interface enumerated, every renderer-supplied handle resolved to a browser resource checked for ownership, permission decisions checked for renderer-supplied origins, 42 memory-safety candidates refuted with evidence &mdash; the process that produced CVE-2026-126855.</p>
+      <div class="rc-tags"><span>Mojo</span><span>Source Audit</span><span>Methodology</span></div>
+    </div>
+
+  </div>
+</section>
+
 <!-- Projects -->
 <section id="projects">
   <div class="reveal">
-    <div class="section-label">// 03. What I built</div>
+    <div class="section-label">// 05. What I built</div>
     <div class="section-title">Projects</div>
     <div class="section-line"></div>
   </div>
@@ -952,7 +1626,7 @@ footer .ascii { color: var(--green); margin-bottom: 1rem; font-size: 0.6rem; lin
 <!-- Writeups -->
 <section id="writeups">
   <div class="reveal">
-    <div class="section-label">// 04. What I wrote</div>
+    <div class="section-label">// 06. What I wrote</div>
     <div class="section-title">Writeups &amp; Research</div>
     <div class="section-line"></div>
   </div>
@@ -1146,39 +1820,61 @@ footer .ascii { color: var(--green); margin-bottom: 1rem; font-size: 0.6rem; lin
 <!-- Bug Bounty -->
 <section id="bounty">
   <div class="reveal">
-    <div class="section-label">// 05. How I help</div>
+    <div class="section-label">// 07. How I help</div>
     <div class="section-title">Bug Bounty &amp; Responsible Disclosure</div>
     <div class="section-line"></div>
   </div>
   <div class="reveal">
     <div class="bounty-stats">
       <div class="bounty-stat">
-        <div class="num green">15+</div>
+        <div class="num green">30+</div>
         <div class="label">Vulnerabilities Reported</div>
       </div>
       <div class="bounty-stat">
-        <div class="num cyan">3</div>
-        <div class="label">Platforms Active</div>
+        <div class="num cyan">10+</div>
+        <div class="label">Platforms &amp; Programs</div>
       </div>
       <div class="bounty-stat">
-        <div class="num yellow">8</div>
+        <div class="num yellow">15+</div>
         <div class="label">Severity: Critical/High</div>
       </div>
       <div class="bounty-stat">
-        <div class="num red">100%</div>
-        <div class="label">Responsible Disclosure</div>
+        <div class="num red">1</div>
+        <div class="label">CVE Assigned</div>
       </div>
     </div>
 
     <div class="hall-of-fame">
       <h3>// Platforms &amp; Programs</h3>
       <div class="hof-grid">
+        <div class="hof-item"><span class="check">&gt;</span> Google VRP / Chromium</div>
+        <div class="hof-item"><span class="check">&gt;</span> Microsoft MSRC</div>
         <div class="hof-item"><span class="check">&gt;</span> HackerOne</div>
         <div class="hof-item"><span class="check">&gt;</span> Bugcrowd</div>
         <div class="hof-item"><span class="check">&gt;</span> Intigriti</div>
-        <div class="hof-item"><span class="check">&gt;</span> PortSwigger Research</div>
+        <div class="hof-item"><span class="check">&gt;</span> Inspectiv</div>
+        <div class="hof-item"><span class="check">&gt;</span> YesWeHack</div>
+        <div class="hof-item"><span class="check">&gt;</span> Patchstack</div>
+        <div class="hof-item"><span class="check">&gt;</span> Discord Bounty</div>
         <div class="hof-item"><span class="check">&gt;</span> Private Programs</div>
-        <div class="hof-item"><span class="check">&gt;</span> Open Source Disclosures</div>
+      </div>
+    </div>
+
+    <div class="hall-of-fame" style="margin-top: 1.5rem;">
+      <h3>// Targets covered</h3>
+      <div class="hof-grid">
+        <div class="hof-item dim"><span class="check">&gt;</span> Chrome / Chromium</div>
+        <div class="hof-item dim"><span class="check">&gt;</span> Discord Desktop</div>
+        <div class="hof-item dim"><span class="check">&gt;</span> Kernel</div>
+        <div class="hof-item dim"><span class="check">&gt;</span> Chewy</div>
+        <div class="hof-item dim"><span class="check">&gt;</span> Nubank</div>
+        <div class="hof-item dim"><span class="check">&gt;</span> Asterix</div>
+        <div class="hof-item dim"><span class="check">&gt;</span> PineLabs</div>
+        <div class="hof-item dim"><span class="check">&gt;</span> Superdrug</div>
+        <div class="hof-item dim"><span class="check">&gt;</span> ISPmanager</div>
+        <div class="hof-item dim"><span class="check">&gt;</span> DaVinciGraph</div>
+        <div class="hof-item dim"><span class="check">&gt;</span> WordPress plugins</div>
+        <div class="hof-item dim"><span class="check">&gt;</span> 1inch / IntMax audits</div>
       </div>
     </div>
 
@@ -1199,7 +1895,7 @@ footer .ascii { color: var(--green); margin-bottom: 1rem; font-size: 0.6rem; lin
 <!-- Contact -->
 <section id="contact">
   <div class="reveal">
-    <div class="section-label">// 06. Reach out</div>
+    <div class="section-label">// 08. Reach out</div>
     <div class="section-title">Contact</div>
     <div class="section-line"></div>
   </div>
@@ -1302,6 +1998,12 @@ const codeSnippets = [
   '$ openssl s_client -connect target.com:443',
   'X-Powered-By: Express 4.18.2',
   '$ nikto -h https://target.com',
+  'CVE-2026-126855 \u00b7 CWE-862 \u00b7 FIXED',
+  'mojo> media.mojom.ImageCapture.TakePhoto(victim)',
+  '$ node run-imagecapture-poc.js  # 8/8 VULNERABLE',
+  'chrome://password-manager \u2190 actor surface',
+  '$ ./reproduce.sh http://target 1  # js-jobs sqli',
+  'CreateProcessW("calc.exe") // discord escape',
 ];
 
 const floatingCode = [];
@@ -1390,7 +2092,10 @@ window.addEventListener('resize', () => {
 const roles = [
   'Security Engineer',
   'Bug Bounty Hunter',
+  'CVE-2026-126855 \u00b7 Chromium High',
+  'Google VRP Researcher',
   'Smart Contract Auditor',
+  'Browser Exploit Researcher',
   'Move / Aptos Security',
   'CTF Player',
   'Vulnerability Researcher',
@@ -1426,6 +2131,26 @@ const observer = new IntersectionObserver((entries) => {
   entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
 }, { threshold: 0.1 });
 document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Count-up stats when visible
+const statObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (!e.isIntersecting || e.target.dataset.done) return;
+    e.target.dataset.done = '1';
+    const target = parseInt(e.target.dataset.count, 10);
+    const suffix = e.target.dataset.suffix || '';
+    const dur = 1400;
+    const t0 = performance.now();
+    const step = (t) => {
+      const p = Math.min((t - t0) / dur, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      e.target.textContent = Math.round(target * eased) + suffix;
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
+}, { threshold: 0.4 });
+document.querySelectorAll('.stat-num[data-count]').forEach(el => statObserver.observe(el));
 
 // Terminal boot sequence
 window.addEventListener('load', () => {
