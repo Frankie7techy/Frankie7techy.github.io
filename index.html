@@ -708,6 +708,50 @@ footer p {
 }
 footer .ascii { color: var(--green); margin-bottom: 1rem; font-size: 0.6rem; line-height: 1.2; white-space: pre; }
 
+/* Farewell chibi waving bye */
+.bye-farewell {
+  display: flex; flex-direction: column; align-items: center;
+  margin: 2.4rem auto 1.8rem;
+}
+.bye-chibi { position: relative; width: 190px; margin-top: 44px; }
+.bye-chibi svg { width: 100%; height: auto; display: block; overflow: visible; animation: byeBob 2.6s ease-in-out infinite; }
+.bye-bubble {
+  position: absolute; top: -44px; left: 50%; transform: translateX(-50%); z-index: 3;
+  font-family: var(--font-mono); font-size: 0.72rem; color: var(--green);
+  background: rgba(5, 12, 8, 0.94); border: 1px solid rgba(0, 255, 65, 0.4);
+  padding: 0.42rem 0.7rem; border-radius: 10px; white-space: nowrap;
+  box-shadow: 0 0 18px rgba(0, 255, 65, 0.15);
+  animation: byeBubble 2.4s ease-in-out infinite;
+  pointer-events: none;
+}
+.bye-bubble::after {
+  content: ''; position: absolute; bottom: -5px; left: 50%; margin-left: -4px;
+  width: 8px; height: 8px; background: rgba(5, 12, 8, 0.94);
+  border-right: 1px solid rgba(0, 255, 65, 0.4); border-bottom: 1px solid rgba(0, 255, 65, 0.4);
+  transform: rotate(45deg);
+}
+.bye-em {
+  position: absolute; z-index: 2; font-size: 1.15rem; line-height: 1;
+  filter: drop-shadow(0 0 8px rgba(0, 255, 65, 0.35));
+  animation: byeFloat 3s ease-in-out infinite; pointer-events: none;
+}
+.bye-em.em1 { top: 4%; left: -24%; }
+.bye-em.em2 { top: 15%; right: -22%; font-size: 1.4rem; animation-delay: 0.5s; }
+.bye-em.em3 { bottom: 22%; left: -16%; animation-delay: 1.1s; }
+.bye-em.em4 { bottom: 6%; right: -14%; font-size: 0.95rem; animation-delay: 1.6s; opacity: 0.85; }
+.bye-arm { transform-box: view-box; transform-origin: 210px 208px; animation: byeWave 1.1s ease-in-out infinite; }
+.bye-spark { transform-box: fill-box; transform-origin: center; animation: byeSpark 2.4s ease-in-out infinite; }
+.bye-spark.s2 { animation-delay: 0.7s; }
+.bye-spark.s3 { animation-delay: 1.3s; }
+@keyframes byeWave { 0%, 100% { transform: rotate(-13deg); } 50% { transform: rotate(15deg); } }
+@keyframes byeBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes byeBubble { 0%, 100% { margin-top: 0; } 50% { margin-top: -5px; } }
+@keyframes byeFloat { 0%, 100% { transform: translateY(0) rotate(-6deg); opacity: 0.55; } 50% { transform: translateY(-7px) rotate(8deg); opacity: 1; } }
+@keyframes byeSpark { 0%, 100% { opacity: 0.25; transform: scale(0.85) rotate(0deg); } 50% { opacity: 1; transform: scale(1.12) rotate(14deg); } }
+.bye-line { font-family: var(--font-mono); font-size: 0.76rem; color: var(--text); margin-top: 1rem; letter-spacing: 0.2px; text-align: center; }
+.bye-kaomoji { color: var(--green); white-space: nowrap; }
+.bye-sub { font-family: var(--font-mono); font-size: 0.66rem; color: var(--text-dim); margin-top: 0.45rem; text-align: center; }
+
 /* Scroll reveal */
 .reveal {
   opacity: 0;
@@ -1553,6 +1597,11 @@ html.overload #overloadFlash { animation: overloadGlitch 0.9s steps(2, end) 1; }
   .hero-cve-chip { font-size: 0.62rem; padding: 0.45rem 0.8rem; }
   .copy-hint { display: none; }
   .cve-id { font-size: 1.25rem; }
+  .bye-chibi { width: 164px; }
+  .bye-em.em1 { left: -14%; }
+  .bye-em.em2 { right: -12%; }
+  .bye-em.em3 { left: -8%; }
+  .bye-em.em4 { right: -6%; }
 }
 
 /* Reduced motion: keep the vibe, drop the movement */
@@ -1565,6 +1614,7 @@ html.overload #overloadFlash { animation: overloadGlitch 0.9s steps(2, end) 1; }
   }
   .m-eye, .glitch, .glitch::before, .glitch::after, .cve-id, .cve-card-glow, .cursor, .hero-status .dot { animation: none !important; }
   .load-fill, .gauge-fill { transition: none !important; }
+  .bye-chibi svg, .bye-arm, .bye-bubble, .bye-spark, .bye-em { animation: none !important; }
   html.overload #overloadFlash { animation: none !important; opacity: 0 !important; }
   html.overload #hacker-bg { animation: none !important; }
 }
@@ -2778,6 +2828,95 @@ html.overload #overloadFlash { animation: overloadGlitch 0.9s steps(2, end) 1; }
   </div>
   <p>&copy; 2026 Frank Ngaruiya &mdash; Built with caffeine, curiosity, and a healthy disregard for input validation.</p>
   <p style="margin-top: 0.5rem; color: #333;">// all systems nominal</p>
+
+  <!-- farewell chibi: bye bye~ -->
+  <div class="bye-farewell">
+    <div class="bye-chibi" aria-hidden="true">
+      <div class="bye-bubble">bye bye~ 👋</div>
+      <span class="bye-em em1">✨</span>
+      <span class="bye-em em2">👋</span>
+      <span class="bye-em em3">💚</span>
+      <span class="bye-em em4">🐾</span>
+      <svg viewBox="0 0 300 270" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="bHalo" cx="50%" cy="45%" r="50%">
+            <stop offset="0%" stop-color="#00ff41" stop-opacity="0.20"/>
+            <stop offset="100%" stop-color="#00ff41" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="bHood" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#143f25"/>
+            <stop offset="100%" stop-color="#0a1f12"/>
+          </linearGradient>
+          <linearGradient id="bHair" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#232836"/>
+            <stop offset="100%" stop-color="#10121a"/>
+          </linearGradient>
+          <filter id="bGlow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="2.2" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+
+        <circle cx="150" cy="138" r="128" fill="url(#bHalo)"/>
+        <ellipse cx="150" cy="256" rx="62" ry="7" fill="rgba(0,255,65,0.10)"/>
+
+        <!-- sparkles -->
+        <g filter="url(#bGlow)">
+          <path class="bye-spark" d="M46 86 l3.2 8 8 3.2 -8 3.2 -3.2 8 -3.2 -8 -8 -3.2 8 -3.2z" fill="#00d4ff"/>
+          <path class="bye-spark s2" d="M256 96 l2.6 6.5 6.5 2.6 -6.5 2.6 -2.6 6.5 -2.6 -6.5 -6.5 -2.6 6.5 -2.6z" fill="#00ff41"/>
+          <path class="bye-spark s3" d="M64 196 l2.2 5.5 5.5 2.2 -5.5 2.2 -2.2 5.5 -2.2 -5.5 -5.5 -2.2 5.5 -2.2z" fill="#ff7aa8"/>
+        </g>
+
+        <!-- cat ears on the hood -->
+        <path d="M92 94 L74 36 L128 70 Z" fill="url(#bHood)" stroke="#00ff41" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M208 94 L226 36 L172 70 Z" fill="url(#bHood)" stroke="#00ff41" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M96 84 L84 52 L114 72 Z" fill="#ff7aa8" opacity="0.85"/>
+        <path d="M204 84 L216 52 L186 72 Z" fill="#ff7aa8" opacity="0.85"/>
+
+        <!-- waving arm -->
+        <g class="bye-arm">
+          <path d="M202 206 C218 194 230 174 236 150 L258 156 C252 184 236 208 216 222 Z" fill="url(#bHood)" stroke="#00ff41" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M235 148 L259 155" fill="none" stroke="#00ff41" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="250" cy="139" r="11.5" fill="#ffe3cf" stroke="#b97a5c" stroke-width="1.6"/>
+          <path d="M243 131 l-3.5 -5.5 M250 128 l0 -6.5 M257 131 l3.5 -5.5" fill="none" stroke="#b97a5c" stroke-width="2.4" stroke-linecap="round"/>
+        </g>
+
+        <!-- hoodie torso -->
+        <path d="M80 252 C78 210 102 186 150 186 C198 186 222 210 220 252 Z" fill="url(#bHood)" stroke="#00ff41" stroke-width="2.2"/>
+        <path d="M124 192 C132 206 168 206 176 192 C170 210 130 210 124 192 Z" fill="#0a1f12" stroke="#00cc33" stroke-width="1.5"/>
+        <line x1="136" y1="200" x2="134" y2="222" stroke="#00ff41" stroke-width="2.4" stroke-linecap="round"/>
+        <line x1="164" y1="200" x2="166" y2="222" stroke="#00ff41" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="134" cy="225" r="3" fill="#00ff41"/>
+        <circle cx="166" cy="225" r="3" fill="#00ff41"/>
+        <text x="150" y="249" text-anchor="middle" font-family="monospace" font-size="17" font-weight="bold" fill="#00ff41" filter="url(#bGlow)">&gt;_</text>
+
+        <!-- resting arm -->
+        <path d="M86 212 C72 220 66 236 70 252 L88 252 C84 238 88 226 98 218 Z" fill="url(#bHood)" stroke="#00ff41" stroke-width="2" stroke-linejoin="round"/>
+
+        <!-- hair + face -->
+        <ellipse cx="150" cy="128" rx="72" ry="66" fill="url(#bHair)"/>
+        <ellipse cx="150" cy="140" rx="56" ry="52" fill="#ffe3cf"/>
+        <path d="M94 130 C96 90 118 74 150 74 C182 74 204 90 206 130 C198 110 186 102 172 106 L165 88 L155 104 L146 86 L137 104 L128 88 L122 106 C108 102 102 110 94 130 Z" fill="url(#bHair)"/>
+        <path d="M162 81 C171 88 175 96 176 103 L168 101 C168 94 165 88 158 80 Z" fill="#00d4ff" opacity="0.9"/>
+        <path d="M94 128 C85 152 87 174 98 190 C93 170 93 150 98 128 Z" fill="url(#bHair)"/>
+        <path d="M206 128 C215 152 213 174 202 190 C207 170 207 150 202 128 Z" fill="url(#bHair)"/>
+
+        <!-- happy closed eyes ^ ^ -->
+        <path d="M117 145 Q129 131 141 145" fill="none" stroke="#10121a" stroke-width="4.4" stroke-linecap="round"/>
+        <path d="M159 145 Q171 131 183 145" fill="none" stroke="#10121a" stroke-width="4.4" stroke-linecap="round"/>
+        <path d="M117 145 l-5 -3 M183 145 l5 -3" fill="none" stroke="#10121a" stroke-width="3" stroke-linecap="round"/>
+
+        <!-- blush -->
+        <ellipse cx="110" cy="160" rx="9.5" ry="4.8" fill="#ff8fb1" opacity="0.6"/>
+        <ellipse cx="190" cy="160" rx="9.5" ry="4.8" fill="#ff8fb1" opacity="0.6"/>
+
+        <!-- happy open mouth -->
+        <path d="M139 160 Q150 179 161 160 Z" fill="#b83a5a" stroke="#7e2138" stroke-width="1.4" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="bye-line">Thanks for scrolling all the way down! <span class="bye-kaomoji">(｡•̀ᴗ-)✧</span></div>
+    <div class="bye-sub">// connection closed &mdash; see you in the next disclosure</div>
+  </div>
 </footer>
 
 <!-- theme dock, achievement toasts, overload flash -->
